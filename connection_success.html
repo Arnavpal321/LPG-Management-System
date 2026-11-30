@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Connection Application Submitted</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        .header {
+            background: #1565c0;
+            color: white;
+            text-align: center;
+            padding: 24px 15px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 35px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        h2 {
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        .message {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .application-box {
+            margin-top: 25px;
+            background: #f8fafc;
+            border: 1px solid #dfe6ee;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .application-id {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .application-id small {
+            display: block;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .application-id strong {
+            color: #1565c0;
+            font-size: 25px;
+            letter-spacing: 1px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .value {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #fff3cd;
+            color: #856404;
+            font-size: 14px;
+        }
+
+        .info {
+            margin-top: 20px;
+            padding: 13px;
+            background: #fff8e1;
+            border-left: 4px solid #ffb300;
+            text-align: left;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn {
+            display: block;
+            padding: 13px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #1565c0;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #0d47a1;
+        }
+
+        .secondary {
+            background: #eef3f8;
+            color: #1565c0;
+            border: 1px solid #d3dfeb;
+        }
+
+        .secondary:hover {
+            background: #e1eaf3;
+        }
+
+        @media(max-width:600px) {
+
+            .container {
+                margin-top: 20px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .detail {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .value {
+                text-align: left;
+            }
+
+            .buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .application-id strong {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
+<div class="header">
+
+    <h1>🔥 LPG Management System</h1>
+
+    <p>New Connection Application</p>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN
+====================================================== -->
+
+<div class="container">
+
+    <div class="card">
+
+
+        <!-- SUCCESS ICON -->
+
+        <div class="success-icon">
+
+            ✅
+
+        </div>
+
+
+        <h2>
+            Application Submitted Successfully!
+        </h2>
+
+
+        <p class="message">
+
+            Your new LPG connection application has been
+            successfully submitted and stored in the system.
+
+        </p>
+
+
+        <!-- =================================================
+             APPLICATION DETAILS
+        ================================================== -->
+
+        <div class="application-box">
+
+
+            <!-- APPLICATION ID -->
+
+            <div class="application-id">
+
+                <small>
+                    Your Application ID
+                </small>
+
+                <strong>
+                    {{ application_id }}
+                </strong>
+
+            </div>
+
+
+            <!-- GAS BRAND -->
+
+            <div class="detail">
+
+                <span class="label">
+                    Gas Brand
+                </span>
+
+                <span class="value">
+                    {{ gas_brand }}
+                </span>
+
+            </div>
+
+
+            <!-- PROCESS -->
+
+            <div class="detail">
+
+                <span class="label">
+                    Application Process
+                </span>
+
+                <span class="value">
+                    {{ process_type }}
+                </span>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="detail">
+
+                <span class="label">
+                    Application Status
+                </span>
+
+                <span class="value">
+
+                    <span class="status">
+                        {{ status }}
+                    </span>
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             INFORMATION
+        ================================================== -->
+
+        <div class="info">
+
+            <strong>Important:</strong>
+
+            Please save your Application ID
+            <strong>{{ application_id }}</strong>.
+
+            You can use the connection status section
+            to check the progress of your application.
+
+        </div>
+
+
+        <!-- =================================================
+             BUTTONS
+        ================================================== -->
+
+        <div class="buttons">
+
+            <a
+                href="/connection-status"
+                class="btn primary"
+            >
+                📋 Track Connection
+            </a>
+
+
+            <a
+                href="/user-dashboard"
+                class="btn secondary"
+            >
+                🏠 Back to Dashboard
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

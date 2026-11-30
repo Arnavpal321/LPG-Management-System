@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Agency Dashboard - LPG Management</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #eef5ff, #fff7f7);
+            color: #17233c;
+        }
+
+        /* =================================================
+           HEADER
+        ================================================= */
+
+        .header {
+            background: #102f68;
+            color: white;
+            padding: 24px 15px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+
+        /* =================================================
+           CONTAINER
+        ================================================= */
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto 50px;
+        }
+
+
+        /* =================================================
+           WELCOME
+        ================================================= */
+
+        .welcome {
+            background: white;
+            padding: 24px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .welcome h2 {
+            margin: 0 0 8px;
+            color: #173568;
+        }
+
+        .welcome p {
+            margin: 0;
+            color: #718096;
+        }
+
+
+        /* =================================================
+           STATISTICS
+        ================================================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .stat-card p {
+            margin: 0 0 8px;
+            color: #718096;
+            font-weight: bold;
+        }
+
+        .stat-card h2 {
+            margin: 0;
+            font-size: 32px;
+            color: #1565c0;
+        }
+
+
+        /* =================================================
+           STOCK CARD
+        ================================================= */
+
+        .stock-card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .stock-card h2 {
+            margin-top: 0;
+            color: #173568;
+        }
+
+        .stock-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        .stock-text {
+            color: #718096;
+        }
+
+
+        /* =================================================
+           STOCK UPDATE
+        ================================================= */
+
+        .stock-update {
+            margin-top: 22px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stock-update h3 {
+            margin-top: 0;
+            color: #26344d;
+        }
+
+        .stock-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .stock-input {
+            width: 230px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        .stock-input:focus {
+            border-color: #1565c0;
+            box-shadow: 0 0 0 3px rgba(21,101,192,0.10);
+        }
+
+        select.stock-input {
+            cursor: pointer;
+        }
+
+
+        /* =================================================
+           BUTTONS
+        ================================================= */
+
+        button {
+            border: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            background: #1565c0;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(0,0,0,0.15);
+        }
+
+        .green {
+            background: #2e7d32;
+        }
+
+        .green:hover {
+            background: #1b5e20;
+        }
+
+        .orange {
+            background: #ef6c00;
+        }
+
+        .orange:hover {
+            background: #e65100;
+        }
+
+        .red {
+            background: #c62828;
+        }
+
+        .red:hover {
+            background: #8e0000;
+        }
+
+        .dark {
+            background: #26344d;
+        }
+
+        .dark:hover {
+            background: #17233c;
+        }
+
+        .logout {
+            background: #555;
+        }
+
+        .logout:hover {
+            background: #333;
+        }
+
+
+        /* =================================================
+           AGENCY STOCK LIST
+        ================================================= */
+
+        .agency-list {
+            margin-top: 25px;
+        }
+
+        .agency-list > h3 {
+            color: #173568;
+            margin-bottom: 15px;
+        }
+
+        .agency-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .agency-info {
+            flex: 1;
+        }
+
+        .agency-info h3 {
+            margin: 0 0 5px;
+            color: #173568;
+        }
+
+        .agency-info p {
+            margin: 0;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .agency-stock {
+            font-size: 25px;
+            font-weight: bold;
+            color: #2e7d32;
+            white-space: nowrap;
+        }
+
+        .agency-stock small {
+            font-size: 13px;
+            color: #718096;
+        }
+
+
+        /* =================================================
+           BOOKING
+        ================================================= */
+
+        .booking-title {
+            margin-bottom: 18px;
+        }
+
+        .booking-title h2 {
+            margin: 0;
+            color: #173568;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 7px 22px rgba(0,0,0,0.07);
+            border-left: 5px solid #1565c0;
+        }
+
+        .booking-card h3 {
+            color: #1565c0;
+            margin-top: 0;
+        }
+
+        .booking-info {
+            margin: 9px 0;
+            color: #475569;
+        }
+
+        .booking-info b {
+            color: #26344d;
+        }
+
+
+        /* =================================================
+           STATUS
+        ================================================= */
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e3f2fd;
+            color: #1565c0;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+
+        /* =================================================
+           BOOKING BUTTONS
+        ================================================= */
+
+        .buttons {
+            margin-top: 16px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+        }
+
+        .buttons button {
+            margin: 4px;
+        }
+
+
+        /* =================================================
+           EMPTY
+        ================================================= */
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+        }
+
+
+        /* =================================================
+           NAVIGATION
+        ================================================= */
+
+        .navigation {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 25px;
+            box-shadow: 0 7px 22px rgba(0,0,0,0.07);
+        }
+
+        .navigation a {
+            text-decoration: none;
+        }
+
+        .navigation button {
+            margin: 4px;
+        }
+
+
+        /* =================================================
+           MOBILE
+        ================================================= */
+
+        @media(max-width: 700px) {
+
+            .container {
+                width: 95%;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stock-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .stock-input {
+                width: 100%;
+            }
+
+            .stock-form button {
+                width: 100%;
+            }
+
+            .agency-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .agency-stock {
+                font-size: 22px;
+            }
+
+            .buttons button {
+                width: 100%;
+                margin: 5px 0;
+            }
+
+            .navigation button {
+                width: 100%;
+                margin: 5px 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<div class="header">
+
+    <h1>
+        🏢 LPG Agency Dashboard
+    </h1>
+
+    <p>
+        LPG Management System
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- =================================================
+         WELCOME
+    ================================================= -->
+
+    <div class="welcome">
+
+        <h2>
+            Welcome, Agency Manager 👋
+        </h2>
+
+        <p>
+            Manage cylinder stock and customer bookings
+            from this dashboard.
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         STATISTICS
+    ================================================= -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <p>
+                Total Bookings
+            </p>
+
+            <h2>
+                {{ bookings|length }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>
+                Pending / Active
+            </p>
+
+            <h2>
+                {{
+                    bookings
+                    |selectattr("status", "ne", "Delivered")
+                    |list
+                    |length
+                }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>
+                Delivered
+            </p>
+
+            <h2>
+                {{
+                    bookings
+                    |selectattr("status", "equalto", "Delivered")
+                    |list
+                    |length
+                }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         STOCK MANAGEMENT
+    ================================================= -->
+
+    <div class="stock-card">
+
+        <h2>
+            📦 Cylinder Stock Management
+        </h2>
+
+        <p class="stock-text">
+            Select an agency and manage its cylinder stock.
+        </p>
+
+
+        <!-- TOTAL STOCK -->
+
+        <div class="stock-number">
+            {{ stock }}
+        </div>
+
+        <p class="stock-text">
+            total cylinders available
+        </p>
+
+
+        <!-- =================================================
+             STOCK UPDATE FORM
+        ================================================= -->
+
+        <div class="stock-update">
+
+            <h3>
+                🔄 Update Agency Stock
+            </h3>
+
+            <p class="stock-text">
+                Select the agency, enter quantity and choose
+                Add Stock or Remove Stock.
+            </p>
+
+
+            <form
+                action="/agency/update-stock"
+                method="POST"
+                class="stock-form"
+            >
+
+                <!-- AGENCY SELECT -->
+
+                <select
+                    name="agency"
+                    class="stock-input"
+                    required
+                >
+
+                    <option value="">
+                        Select Agency
+                    </option>
+
+                    {% for agency in agencies %}
+
+                    <option value="{{ agency.name }}">
+                        {{ agency.name }} — {{ agency.brand }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <!-- QUANTITY -->
+
+                <input
+                    type="number"
+                    name="quantity"
+                    class="stock-input"
+                    min="1"
+                    step="1"
+                    placeholder="Quantity"
+                    required
+                >
+
+
+                <!-- ADD -->
+
+                <button
+                    type="submit"
+                    name="action"
+                    value="add"
+                    class="green"
+                >
+                    ➕ Add Stock
+                </button>
+
+
+                <!-- REMOVE -->
+
+                <button
+                    type="submit"
+                    name="action"
+                    value="remove"
+                    class="red"
+                >
+                    ➖ Remove Stock
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- =================================================
+             INDIVIDUAL AGENCY STOCK
+        ================================================= -->
+
+        {% if agencies %}
+
+        <div class="agency-list">
+
+            <h3>
+                🏢 Agency Stock
+            </h3>
+
+
+            {% for agency in agencies %}
+
+            <div class="agency-item">
+
+                <div class="agency-info">
+
+                    <h3>
+                        {{ agency.name }}
+                    </h3>
+
+                    <p>
+                        {{ agency.brand }}
+                        •
+                        {{ agency.address }}
+                    </p>
+
+                </div>
+
+
+                <div class="agency-stock">
+
+                    {{ agency.stock }}
+
+                    <small>
+                        cylinders
+                    </small>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            <h3>
+                ⚠️ No Agencies Found
+            </h3>
+
+            <p>
+                No agency information is available.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =================================================
+         CUSTOMER BOOKINGS TITLE
+    ================================================= -->
+
+    <div class="stock-card">
+
+        <div class="booking-title">
+
+            <h2>
+                📋 Customer Bookings
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         CUSTOMER BOOKINGS
+    ================================================= -->
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+        <div class="booking-card">
+
+            <h3>
+                🆔 Booking ID: {{ booking.id }}
+            </h3>
+
+
+            <div class="booking-info">
+
+                <b>Gas Brand:</b>
+                {{ booking.brand }}
+
+            </div>
+
+
+            <div class="booking-info">
+
+                <b>Agency:</b>
+                {{ booking.agency }}
+
+            </div>
+
+
+            <div class="booking-info">
+
+                <b>Delivery Address:</b>
+                {{ booking.address }}
+
+            </div>
+
+
+            <div class="booking-info">
+
+                <b>Delivery Date:</b>
+                {{ booking.date }}
+
+            </div>
+
+
+            <div class="booking-info">
+
+                <b>Delivery Time:</b>
+                {{ booking.time }}
+
+            </div>
+
+
+            <div class="booking-info">
+
+                <b>Payment:</b>
+                {{ booking.payment }}
+
+            </div>
+
+
+            <div class="booking-info">
+
+                <b>Current Status:</b>
+
+                <span class="status">
+                    {{ booking.status }}
+                </span>
+
+            </div>
+
+
+            <!-- =================================================
+                 STATUS CONTROLS
+            ================================================= -->
+
+            <div class="buttons">
+
+
+                <!-- CONFIRMED -->
+
+                <a
+                    href="/update-status/{{ booking.id }}/Confirmed"
+                >
+
+                    <button>
+                        Confirmed
+                    </button>
+
+                </a>
+
+
+                <!-- CYLINDER PREPARED -->
+
+                <a
+                    href="/update-status/{{ booking.id }}/Cylinder%20Prepared"
+                >
+
+                    <button class="orange">
+                        Cylinder Prepared
+                    </button>
+
+                </a>
+
+
+                <!-- OUT FOR DELIVERY -->
+
+                <a
+                    href="/update-status/{{ booking.id }}/Out%20for%20Delivery"
+                >
+
+                    <button>
+                        Out for Delivery
+                    </button>
+
+                </a>
+
+
+                <!-- DELIVERED -->
+
+                <a
+                    href="/update-status/{{ booking.id }}/Delivered"
+                >
+
+                    <button class="green">
+                        Delivered
+                    </button>
+
+                </a>
+
+
+                <!-- TRACK -->
+
+                <a
+                    href="/track-delivery/{{ booking.id }}"
+                >
+
+                    <button class="dark">
+                        🚚 Track
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+
+        <!-- NO BOOKINGS -->
+
+        <div class="empty">
+
+            <h3>
+                📭 No Bookings Yet
+            </h3>
+
+            <p>
+                Customer bookings will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         NAVIGATION
+    ================================================= -->
+
+    <div class="navigation">
+
+        <a href="/user-dashboard">
+
+            <button>
+                🏠 User Dashboard
+            </button>
+
+        </a>
+
+
+        <a href="/booking-history">
+
+            <button>
+                📋 Booking History
+            </button>
+
+        </a>
+
+
+        <a href="/logout">
+
+            <button class="logout">
+                🚪 Logout
+            </button>
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

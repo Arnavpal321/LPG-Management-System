@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - LPG Management System</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f4f7fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 1100px;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.10);
+        }
+
+
+        /* =====================================================
+           LEFT PANEL
+        ===================================================== */
+
+        .left {
+            width: 34%;
+            background: #0f2747;
+            color: white;
+            padding: 50px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 55px;
+        }
+
+        .brand span {
+            color: #e63946;
+        }
+
+        .left h1 {
+            font-size: 32px;
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .left-description {
+            color: #cbd8e8;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .benefits {
+            margin-top: 35px;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            color: #e7eef8;
+            font-size: 14px;
+        }
+
+        .check {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1d5fa7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+
+        /* =====================================================
+           RIGHT PANEL
+        ===================================================== */
+
+        .right {
+            width: 66%;
+            padding: 42px 50px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .top-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f2747;
+            margin-bottom: 25px;
+        }
+
+        .top-logo span {
+            color: #e63946;
+        }
+
+        .right h2 {
+            font-size: 28px;
+            color: #0f2747;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+
+        /* =====================================================
+           SECTION
+        ===================================================== */
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f2747;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 18px;
+        }
+
+        .section-number {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: #eaf2fb;
+            color: #175b9c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .row {
+            display: flex;
+            gap: 18px;
+        }
+
+        .field {
+            flex: 1;
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            border-radius: 7px;
+            padding: 12px 13px;
+            font-size: 14px;
+            color: #1e293b;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2868a6;
+            box-shadow: 0 0 0 3px rgba(40, 104, 166, 0.08);
+        }
+
+        textarea {
+            min-height: 82px;
+            resize: vertical;
+        }
+
+
+        /* =====================================================
+           PASSWORD
+        ===================================================== */
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 62px;
+        }
+
+        .show-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #2868a6;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 3px;
+        }
+
+        .show-btn:hover {
+            color: #0f2747;
+        }
+
+
+        /* =====================================================
+           CONNECTION INFORMATION
+        ===================================================== */
+
+        .connection-note {
+            margin-top: -5px;
+            margin-bottom: 15px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           REGISTER BUTTON
+        ===================================================== */
+
+        .register-btn {
+            width: 100%;
+            border: none;
+            border-radius: 7px;
+            padding: 14px;
+            background: #175b9c;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: 0.2s;
+        }
+
+        .register-btn:hover {
+            background: #0f477d;
+        }
+
+
+        /* =====================================================
+           LOGIN
+        ===================================================== */
+
+        .login {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .login a {
+            color: #175b9c;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login a:hover {
+            text-decoration: underline;
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .register-container {
+                flex-direction: column;
+            }
+
+            .left,
+            .right {
+                width: 100%;
+            }
+
+            .left {
+                padding: 30px;
+            }
+
+            .brand {
+                margin-bottom: 25px;
+            }
+
+            .left h1 {
+                font-size: 27px;
+            }
+
+            .benefits {
+                display: none;
+            }
+
+            .right {
+                padding: 30px 24px;
+                max-height: none;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .right h2 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="register-container">
+
+
+    <!-- =====================================================
+         LEFT SIDE
+    ===================================================== -->
+
+    <div class="left">
+
+        <div class="brand">
+            <span>LPG</span> Management System
+        </div>
+
+        <h1>
+            Create your account
+            and manage LPG services easily.
+        </h1>
+
+        <p class="left-description">
+            Book cylinders, track deliveries and
+            access LPG services from one convenient
+            management system.
+        </p>
+
+
+        <div class="benefits">
+
+            <div class="benefit">
+
+                <div class="check">
+                    ✓
+                </div>
+
+                Easy LPG cylinder booking
+
+            </div>
+
+
+            <div class="benefit">
+
+                <div class="check">
+                    ✓
+                </div>
+
+                Delivery tracking
+
+            </div>
+
+
+            <div class="benefit">
+
+                <div class="check">
+                    ✓
+                </div>
+
+                Nearby LPG agencies
+
+            </div>
+
+
+            <div class="benefit">
+
+                <div class="check">
+                    ✓
+                </div>
+
+                Professional account management
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RIGHT SIDE
+    ===================================================== -->
+
+    <div class="right">
+
+
+        <div class="top-logo">
+
+            <span>LPG</span> Management
+
+        </div>
+
+
+        <h2>
+            Create Account
+        </h2>
+
+
+        <p class="subtitle">
+
+            Enter your information to create your LPG account.
+
+        </p>
+
+
+        <form action="{{ url_for('register') }}" method="POST">
+
+
+            <!-- =================================================
+                 1. PERSONAL DETAILS
+            ================================================= -->
+
+            <div class="section">
+
+                <div class="section-heading">
+
+                    <div class="section-number">
+                        1
+                    </div>
+
+                    Personal Details
+
+                </div>
+
+
+                <!-- FULL NAME + MOBILE -->
+
+                <div class="row">
+
+
+                    <div class="field">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Enter full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Mobile Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            name="mobile"
+                            placeholder="10-digit mobile number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL + USERNAME -->
+
+                <div class="row">
+
+
+                    <div class="field">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter email address"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            placeholder="Create username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMPLETE ADDRESS -->
+
+                <div class="field">
+
+                    <label>
+                        Complete Address
+                    </label>
+
+                    <textarea
+                        name="address"
+                        placeholder="House No., Street, Area, City, State, PIN Code"
+                        autocomplete="street-address"
+                        required
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 2. LPG CONNECTION
+            ================================================= -->
+
+            <div class="section">
+
+
+                <div class="section-heading">
+
+                    <div class="section-number">
+                        2
+                    </div>
+
+                    LPG Connection
+
+                </div>
+
+
+                <div class="row">
+
+
+                    <!-- LPG BRAND -->
+
+                    <div class="field">
+
+                        <label>
+                            LPG Brand
+                        </label>
+
+                        <select
+                            name="lpg_brand"
+                            required
+                        >
+
+                            <option value="">
+                                Select LPG brand
+                            </option>
+
+                            <option value="HP Gas">
+                                HP Gas
+                            </option>
+
+                            <option value="Indane">
+                                Indane
+                            </option>
+
+                            <option value="Bharatgas">
+                                Bharatgas
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CONNECTION TYPE -->
+
+                    <div class="field">
+
+                        <label>
+                            Connection Type
+                        </label>
+
+                        <select
+                            name="customer_type"
+                            required
+                        >
+
+                            <option value="">
+                                Select connection type
+                            </option>
+
+                            <option value="Domestic">
+                                Domestic — 14.2 KG
+                            </option>
+
+                            <option value="Commercial">
+                                Commercial — 19 KG
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="connection-note">
+
+                    Cylinder weight is shown according to the
+                    selected connection type.
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 3. IDENTITY VERIFICATION
+            ================================================= -->
+
+            <div class="section">
+
+
+                <div class="section-heading">
+
+                    <div class="section-number">
+                        3
+                    </div>
+
+                    Identity Verification
+
+                </div>
+
+
+                <div class="row">
+
+
+                    <!-- ID TYPE -->
+
+                    <div class="field">
+
+                        <label>
+                            ID Type
+                        </label>
+
+                        <select
+                            name="id_type"
+                            required
+                        >
+
+                            <option value="">
+                                Select ID type
+                            </option>
+
+                            <option value="Aadhaar">
+                                Aadhaar
+                            </option>
+
+                            <option value="PAN">
+                                PAN Card
+                            </option>
+
+                            <option value="Driving License">
+                                Driving License
+                            </option>
+
+                            <option value="Voter ID">
+                                Voter ID
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ID NUMBER -->
+
+                    <div class="field">
+
+                        <label>
+                            ID Number
+                        </label>
+
+                        <input
+                            type="text"
+                            name="id_number"
+                            placeholder="Enter ID number"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 4. ACCOUNT SECURITY
+            ================================================= -->
+
+            <div class="section">
+
+
+                <div class="section-heading">
+
+                    <div class="section-number">
+                        4
+                    </div>
+
+                    Account Security
+
+                </div>
+
+
+                <div class="row">
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="field">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="show-btn"
+                                onclick="togglePassword('password', this)"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="field">
+
+                        <label>
+                            Confirm Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                placeholder="Confirm password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="show-btn"
+                                onclick="togglePassword('confirm_password', this)"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 SUBMIT
+            ================================================= -->
+
+            <button
+                type="submit"
+                class="register-btn"
+            >
+                Create Account
+            </button>
+
+
+        </form>
+
+
+        <!-- =====================================================
+             LOGIN
+        ===================================================== -->
+
+        <div class="login">
+
+            Already have an account?
+
+            <a href="/login">
+                Login Here
+            </a>
+
+        </div>
+
+
+        <div class="security-note">
+
+            Your account information is handled securely.
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     PASSWORD SHOW / HIDE
+========================================================= -->
+
+<script>
+
+function togglePassword(fieldId, button) {
+
+    const field = document.getElementById(fieldId);
+
+    if (field.type === "password") {
+
+        field.type = "text";
+
+        button.textContent = "Hide";
+
+    } else {
+
+        field.type = "password";
+
+        button.textContent = "Show";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nearby Agencies - LPG Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef5ff, #fff4f4);
+            color: #17233c;
+        }
+
+        .navbar {
+            height: 70px;
+            background: #102342;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 45px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            font-size: 26px;
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 950px;
+            margin: 30px auto 50px;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+
+            display: flex;
+            align-items: center;
+            gap: 25px;
+
+            box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+
+            margin-bottom: 25px;
+        }
+
+        .cylinder-icon {
+            width: 110px;
+            height: 110px;
+
+            background: #fff1f1;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 62px;
+        }
+
+        .page-header h1 {
+            color: #102f68;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #718096;
+            font-size: 16px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 28px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+
+            margin-bottom: 28px;
+        }
+
+        .search-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-bottom: 22px;
+        }
+
+        .search-icon {
+            width: 45px;
+            height: 45px;
+
+            background: #1769e0;
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 21px;
+        }
+
+        .search-title h2 {
+            color: #173568;
+            font-size: 22px;
+        }
+
+        .search-title p {
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: #26344d;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+
+            border: 1px solid #d4dce8;
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            background: white;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #2166e5;
+            box-shadow: 0 0 0 3px rgba(33,102,229,0.10);
+        }
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .find-btn,
+        .location-btn {
+            padding: 13px 20px;
+
+            border: none;
+            border-radius: 9px;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .find-btn {
+            background: linear-gradient(
+                90deg,
+                #1461e8,
+                #246bf1
+            );
+
+            color: white;
+        }
+
+        .location-btn {
+            background: #102f68;
+            color: white;
+        }
+
+        .find-btn:hover,
+        .location-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(20,97,232,0.22);
+        }
+
+        .location-status {
+            margin-top: 12px;
+            padding: 11px 13px;
+
+            border-radius: 9px;
+
+            background: #f1f5f9;
+            color: #475569;
+
+            font-size: 14px;
+
+            display: none;
+        }
+
+        .location-status.success {
+            display: block;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .location-status.error {
+            display: block;
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .location-status.info {
+            display: block;
+            background: #e8f0fe;
+            color: #2454a6;
+        }
+
+        .location-note {
+            margin-top: 8px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .results-heading {
+            margin: 25px 5px 15px;
+
+            color: #173568;
+            font-size: 24px;
+        }
+
+        .agency-card {
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            margin-bottom: 18px;
+
+            box-shadow: 0 8px 28px rgba(0,0,0,0.09);
+
+            border-left: 5px solid #e53935;
+
+            transition: 0.2s;
+        }
+
+        .agency-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow: 0 12px 32px rgba(0,0,0,0.13);
+        }
+
+        .agency-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 18px;
+        }
+
+        .agency-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .agency-icon {
+            width: 48px;
+            height: 48px;
+
+            background: #fff1f1;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+        }
+
+        .agency-name h2 {
+            color: #173568;
+            font-size: 20px;
+        }
+
+        .status-badge {
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .available-badge {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .out-badge {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .info-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+
+            margin-bottom: 18px;
+        }
+
+        .info {
+            background: #f8fafc;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            color: #475569;
+
+            font-size: 14px;
+        }
+
+        .info strong {
+            display: block;
+
+            color: #26344d;
+
+            margin-bottom: 4px;
+        }
+
+        .stock-box {
+            background: #fff7f7;
+
+            border-radius: 10px;
+
+            padding: 14px;
+
+            margin-bottom: 16px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stock-label {
+            font-weight: bold;
+            color: #26344d;
+        }
+
+        .stock-number {
+            font-size: 21px;
+            font-weight: bold;
+            color: #e53935;
+        }
+
+        .book-btn {
+            width: 100%;
+
+            padding: 13px;
+
+            background: linear-gradient(
+                90deg,
+                #d32f2f,
+                #ef5350
+            );
+
+            color: white;
+
+            border: none;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow: 0 7px 18px rgba(211,47,47,0.25);
+        }
+
+        .disabled-btn {
+            width: 100%;
+
+            padding: 13px;
+
+            background: #cbd5e1;
+
+            color: #64748b;
+
+            border: none;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+
+            cursor: not-allowed;
+        }
+
+        .empty-card {
+            background: white;
+
+            padding: 35px;
+
+            text-align: center;
+
+            border-radius: 18px;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .empty-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .empty-card h2 {
+            color: #173568;
+            margin-bottom: 8px;
+        }
+
+        .empty-card p {
+            color: #718096;
+        }
+
+        .back-btn {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 12px 20px;
+
+            background: #102f68;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #173f82;
+        }
+
+        @media(max-width:700px) {
+
+            .navbar {
+                padding: 0 18px;
+            }
+
+            .nav-links {
+                gap: 10px;
+                font-size: 13px;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            .page-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 18px;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .agency-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        <span>🔥</span>
+        LPG Management
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/user-dashboard">
+            🏠 Dashboard
+        </a>
+
+        <a href="/my-profile">
+            👤 Profile
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div class="cylinder-icon">
+            🔴
+        </div>
+
+        <div>
+
+            <h1>
+                Nearby LPG Agencies
+            </h1>
+
+            <p>
+                Find nearby agencies and check
+                real-time cylinder availability.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <div class="search-title">
+
+            <div class="search-icon">
+                🔍
+            </div>
+
+            <div>
+
+                <h2>
+                    Find LPG Agency
+                </h2>
+
+                <p>
+                    Select your gas brand and optionally
+                    use your current location.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form
+            action="/check-availability"
+            method="POST"
+            id="agencyForm"
+        >
+
+            <label>
+                ⛽ Select Gas Brand
+            </label>
+
+
+            <select
+                name="brand"
+                id="brand"
+                required
+            >
+
+                <option value="">
+                    -- Select Gas Brand --
+                </option>
+
+                <option
+                    value="HP Gas"
+                    {% if brand == "HP Gas" %}
+                        selected
+                    {% endif %}
+                >
+                    HP Gas
+                </option>
+
+                <option
+                    value="Indane"
+                    {% if brand == "Indane" %}
+                        selected
+                    {% endif %}
+                >
+                    Indane
+                </option>
+
+                <option
+                    value="Bharatgas"
+                    {% if brand == "Bharatgas" %}
+                        selected
+                    {% endif %}
+                >
+                    Bharatgas
+                </option>
+
+            </select>
+
+
+            <!-- LOCATION DATA -->
+
+            <input
+                type="hidden"
+                name="latitude"
+                id="latitude"
+            >
+
+            <input
+                type="hidden"
+                name="longitude"
+                id="longitude"
+            >
+
+
+            <div class="button-row">
+
+                <button
+                    type="submit"
+                    class="find-btn"
+                >
+                    🔍 Find Agencies
+                </button>
+
+
+                <button
+                    type="button"
+                    class="location-btn"
+                    id="locationBtn"
+                >
+                    📍 Use My Current Location
+                </button>
+
+            </div>
+
+
+            <div
+                id="locationStatus"
+                class="location-status"
+            ></div>
+
+
+            <div class="location-note">
+
+                Location permission is optional.
+                If allowed, the nearest agencies can
+                be shown first.
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- RESULTS -->
+
+    {% if agencies %}
+
+        <h2 class="results-heading">
+
+            📍 Available Agencies
+
+            {% if brand %}
+                <span>
+                    — {{ brand }}
+                </span>
+            {% endif %}
+
+        </h2>
+
+
+        {% for agency in agencies %}
+
+            <div class="agency-card">
+
+                <div class="agency-header">
+
+                    <div class="agency-name">
+
+                        <div class="agency-icon">
+                            🏢
+                        </div>
+
+                        <h2>
+                            {{ agency.name }}
+                        </h2>
+
+                    </div>
+
+
+                    {% if agency.stock > 0 %}
+
+                        <span class="status-badge available-badge">
+                            ● Available
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-badge out-badge">
+                            ● Out of Stock
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- INFORMATION -->
+
+                <div class="info-grid">
+
+                    <div class="info">
+
+                        <strong>
+                            📍 Distance
+                        </strong>
+
+                        {{ agency.distance }}
+
+                    </div>
+
+
+                    <div class="info">
+
+                        <strong>
+                            🏠 Address
+                        </strong>
+
+                        {{ agency.address }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- STOCK -->
+
+                <div class="stock-box">
+
+                    <span class="stock-label">
+                        🛢️ Cylinder Stock
+                    </span>
+
+                    <span class="stock-number">
+                        {{ agency.stock }}
+                    </span>
+
+                </div>
+
+
+                <!-- BOOK -->
+
+                {% if agency.stock > 0 %}
+
+                    <a
+                        href="/confirm-booking/{{ agency.name|urlencode }}?brand={{ brand|urlencode }}"
+                        style="text-decoration:none;"
+                    >
+
+                        <button
+                            type="button"
+                            class="book-btn"
+                        >
+                            🔴 Book Cylinder
+                        </button>
+
+                    </a>
+
+                {% else %}
+
+                    <button
+                        type="button"
+                        class="disabled-btn"
+                        disabled
+                    >
+                        ❌ Out of Stock
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <!-- EMPTY -->
+
+        <div class="empty-card">
+
+            <div class="empty-icon">
+                🛢️
+            </div>
+
+            <h2>
+                Select a Gas Brand
+            </h2>
+
+            <p>
+                Select HP Gas, Indane or Bharatgas
+                to find nearby agencies and check
+                cylinder availability.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <a
+        href="/user-dashboard"
+        class="back-btn"
+    >
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+
+<!-- LOCATION JAVASCRIPT -->
+
+<script>
+
+const locationBtn =
+    document.getElementById("locationBtn");
+
+const statusBox =
+    document.getElementById("locationStatus");
+
+const latitude =
+    document.getElementById("latitude");
+
+const longitude =
+    document.getElementById("longitude");
+
+
+function showLocationStatus(
+    message,
+    type
+) {
+
+    statusBox.textContent = message;
+
+    statusBox.className =
+        "location-status " + type;
+}
+
+
+locationBtn.addEventListener(
+    "click",
+    function() {
+
+        if (!navigator.geolocation) {
+
+            showLocationStatus(
+                "Your browser does not support location services.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        showLocationStatus(
+            "Getting your current location...",
+            "info"
+        );
+
+
+        locationBtn.disabled = true;
+
+        locationBtn.textContent =
+            "📍 Getting Location...";
+
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position) {
+
+                latitude.value =
+                    position.coords.latitude;
+
+                longitude.value =
+                    position.coords.longitude;
+
+
+                showLocationStatus(
+                    "✓ Location detected. Now click Find Agencies.",
+                    "success"
+                );
+
+
+                locationBtn.disabled = false;
+
+                locationBtn.textContent =
+                    "✓ Location Selected";
+            },
+
+
+            function(error) {
+
+                let message =
+                    "Unable to get your location.";
+
+
+                if (
+                    error.code ===
+                    error.PERMISSION_DENIED
+                ) {
+
+                    message =
+                        "Location permission was denied. Please allow location access in your browser.";
+
+                }
+
+                else if (
+                    error.code ===
+                    error.POSITION_UNAVAILABLE
+                ) {
+
+                    message =
+                        "Your location is currently unavailable.";
+
+                }
+
+                else if (
+                    error.code ===
+                    error.TIMEOUT
+                ) {
+
+                    message =
+                        "Location request timed out. Please try again.";
+
+                }
+
+
+                showLocationStatus(
+                    message,
+                    "error"
+                );
+
+
+                locationBtn.disabled = false;
+
+                locationBtn.textContent =
+                    "📍 Use My Current Location";
+
+            },
+
+
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            }
+
+        );
+
+    }
+);
+
+</script>
+
+</body>
+</html>

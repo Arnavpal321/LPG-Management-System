@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - LPG Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef5ff, #fff4f4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 580px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.14);
+        }
+
+        .left {
+            width: 45%;
+            background: linear-gradient(145deg, #102342, #174889);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cylinder {
+            width: 120px;
+            height: 210px;
+            background: linear-gradient(90deg, #9e1111, #e53935, #a91414);
+            border-radius: 32px 32px 22px 22px;
+            position: relative;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        }
+
+        .cylinder::before {
+            content: "";
+            position: absolute;
+            width: 55px;
+            height: 28px;
+            background: #555;
+            top: -22px;
+            left: 32px;
+            border-radius: 7px 7px 3px 3px;
+        }
+
+        .cylinder::after {
+            content: "LPG";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 88px;
+            font-size: 25px;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 3px;
+        }
+
+        .left h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .left p {
+            color: #dce8ff;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .features {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .features p {
+            margin: 10px 0;
+        }
+
+        .right {
+            width: 55%;
+            padding: 50px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            color: #102342;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #d71920;
+        }
+
+        .right h2 {
+            color: #102342;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 28px;
+        }
+
+        .message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #26344d;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d5dce8;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #1769e0;
+            box-shadow: 0 0 0 3px rgba(23,105,224,0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #1461e8, #246bf1);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 7px 18px rgba(20,97,232,0.25);
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 25px;
+            color: #718096;
+        }
+
+        .register a {
+            color: #1769e0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register a:hover {
+            text-decoration: underline;
+        }
+
+        .secure {
+            text-align: center;
+            margin-top: 25px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        @media(max-width: 750px) {
+            .login-container {
+                flex-direction: column;
+            }
+
+            .left,
+            .right {
+                width: 100%;
+            }
+
+            .left {
+                padding: 35px 25px;
+            }
+
+            .cylinder {
+                transform: scale(0.75);
+                margin-bottom: 5px;
+            }
+
+            .features {
+                display: none;
+            }
+
+            .right {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="left">
+
+        <div class="cylinder"></div>
+
+        <h1>LPG Management</h1>
+
+        <p>
+            Safe, simple and reliable LPG cylinder
+            booking and delivery management system.
+        </p>
+
+        <div class="features">
+            <p>✓ Easy Cylinder Booking</p>
+            <p>✓ Real-time Delivery Tracking</p>
+            <p>✓ Nearby LPG Agencies</p>
+            <p>✓ Secure Account</p>
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <div class="logo">
+            🔥 <span>LPG</span> Management
+        </div>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to manage your LPG cylinder bookings.
+        </p>
+
+        {% if message %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form action="/login" method="POST">
+
+            <div class="field">
+                <label>👤 Login Type</label>
+
+                <select name="login_type" required>
+                    <option value="User">User</option>
+                    <option value="Agency">Agency</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-btn">
+                🔐 Login
+            </button>
+
+        </form>
+
+        <div class="register">
+            Don't have an account?
+
+            <a href="/register">
+                Create Account
+            </a>
+        </div>
+
+        <div class="secure">
+            🔒 Your account information is protected.
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

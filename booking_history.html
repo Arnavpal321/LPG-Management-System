@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Booking History - LPG Management</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef7ff, #fff5f7);
+            color: #17233c;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            height: 70px;
+            background: #102342;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 45px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #9fc5ff;
+        }
+
+
+        /* =========================
+           MAIN CONTAINER
+        ========================== */
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 30px auto;
+        }
+
+
+        /* =========================
+           PAGE HEADER
+        ========================== */
+
+        .page-header {
+            background: white;
+            border-radius: 18px;
+
+            padding: 28px 32px;
+            margin-bottom: 25px;
+
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            box-shadow:
+                0 8px 30px rgba(0,0,0,0.09);
+        }
+
+        .page-icon {
+            width: 65px;
+            height: 65px;
+
+            border-radius: 16px;
+
+            background: #1769e0;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+
+            box-shadow:
+                0 6px 15px rgba(23,105,224,0.25);
+        }
+
+        .page-header h1 {
+            color: #102f68;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            color: #718096;
+        }
+
+
+        /* =========================
+           BOOKING CARD
+        ========================== */
+
+        .booking-card {
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 25px;
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 8px 28px rgba(0,0,0,0.08);
+
+            border-left: 5px solid #1769e0;
+
+            transition: 0.25s;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 32px rgba(0,0,0,0.12);
+        }
+
+
+        /* =========================
+           BOOKING TOP
+        ========================== */
+
+        .booking-top {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+
+            border-bottom: 1px solid #e6eaf0;
+        }
+
+        .booking-id {
+            color: #173568;
+
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .booking-id span {
+            color: #1769e0;
+        }
+
+
+        /* =========================
+           STATUS
+        ========================== */
+
+        .status {
+            display: inline-block;
+
+            padding: 8px 15px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .status-delivered {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-out {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .status-prepared {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .status-confirmed {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .status-default {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+
+        /* =========================
+           DETAILS GRID
+        ========================== */
+
+        .details {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 14px;
+        }
+
+        .detail {
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 10px;
+
+            padding: 15px;
+
+            transition: 0.2s;
+        }
+
+        .detail:hover {
+            border-color: #b9d3f7;
+            background: #f5f9ff;
+        }
+
+        .label {
+            display: block;
+
+            color: #718096;
+
+            font-size: 12px;
+
+            margin-bottom: 7px;
+        }
+
+        .value {
+            color: #26344d;
+
+            font-weight: bold;
+
+            word-break: break-word;
+        }
+
+
+        /* =========================
+           ADDRESS
+        ========================== */
+
+        .address {
+            margin-top: 14px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 10px;
+
+            padding: 15px;
+        }
+
+
+        /* =========================
+           ACTIONS
+        ========================== */
+
+        .actions {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            margin-top: 22px;
+            padding-top: 18px;
+
+            border-top: 1px solid #e6eaf0;
+
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .track-btn {
+            text-decoration: none;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #1461e8,
+                    #246bf1
+                );
+
+            color: white;
+
+            padding: 11px 20px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            transition: 0.2s;
+
+            display: inline-block;
+        }
+
+        .track-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 6px 15px
+                rgba(20,97,232,0.25);
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================== */
+
+        .empty {
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 60px 25px;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 28px
+                rgba(0,0,0,0.08);
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty h2 {
+            color: #173568;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            color: #718096;
+        }
+
+
+        /* =========================
+           INFO BAR
+        ========================== */
+
+        .info-bar {
+            margin-top: 25px;
+
+            background: #edf5ff;
+
+            border-radius: 12px;
+
+            padding: 16px 20px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            color: #174889;
+        }
+
+        .info-icon {
+            font-size: 22px;
+        }
+
+
+        /* =========================
+           BACK BUTTON
+        ========================== */
+
+        .bottom {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+
+            text-decoration: none;
+
+            background: white;
+
+            color: #1769e0;
+
+            border: 2px solid #1769e0;
+
+            padding: 11px 22px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #eef5ff;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media(max-width: 750px) {
+
+            .navbar {
+                padding: 0 18px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 13px;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            .page-header {
+                padding: 22px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-top {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+            .actions {
+                flex-direction: column;
+
+                gap: 15px;
+
+                align-items: stretch;
+            }
+
+            .track-btn {
+                text-align: center;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================== -->
+
+<div class="navbar">
+
+    <div class="logo">
+
+        <span>🔥</span>
+        LPG Management
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/user-dashboard">
+            🏠 Dashboard
+        </a>
+
+        <a href="/my-profile">
+            👤 My Profile
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     MAIN
+========================== -->
+
+<div class="container">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <div class="page-icon">
+            📋
+        </div>
+
+
+        <div>
+
+            <h1>
+                My Booking History
+            </h1>
+
+            <p>
+                View and track all your LPG cylinder bookings
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         BOOKINGS
+    ========================== -->
+
+    {% if bookings %}
+
+
+        {% for booking in bookings %}
+
+
+            <div class="booking-card">
+
+
+                <!-- BOOKING TOP -->
+
+                <div class="booking-top">
+
+
+                    <div class="booking-id">
+
+                        🆔 Booking ID:
+
+                        <span>
+                            {{ booking.id }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- DYNAMIC STATUS -->
+
+                    {% if booking.status == "Delivered" %}
+
+                        <div class="status status-delivered">
+                            ✅ Delivered
+                        </div>
+
+                    {% elif booking.status == "Out for Delivery" %}
+
+                        <div class="status status-out">
+                            🚚 Out for Delivery
+                        </div>
+
+                    {% elif booking.status == "Cylinder Prepared" %}
+
+                        <div class="status status-prepared">
+                            📦 Cylinder Prepared
+                        </div>
+
+                    {% elif booking.status == "Confirmed" %}
+
+                        <div class="status status-confirmed">
+                            ✅ Confirmed
+                        </div>
+
+                    {% else %}
+
+                        <div class="status status-default">
+                            ⏳ {{ booking.status }}
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     DETAILS
+                ========================== -->
+
+                <div class="details">
+
+
+                    <!-- BRAND -->
+
+                    <div class="detail">
+
+                        <span class="label">
+                            ⛽ Gas Brand
+                        </span>
+
+                        <span class="value">
+                            {{ booking.brand }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- AGENCY -->
+
+                    <div class="detail">
+
+                        <span class="label">
+                            🏢 Agency
+                        </span>
+
+                        <span class="value">
+                            {{ booking.agency }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- PAYMENT -->
+
+                    <div class="detail">
+
+                        <span class="label">
+                            💳 Payment
+                        </span>
+
+                        <span class="value">
+                            {{ booking.payment }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- DATE -->
+
+                    <div class="detail">
+
+                        <span class="label">
+                            📅 Delivery Date
+                        </span>
+
+                        <span class="value">
+                            {{ booking.date }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- TIME -->
+
+                    <div class="detail">
+
+                        <span class="label">
+                            🕐 Delivery Time
+                        </span>
+
+                        <span class="value">
+                            {{ booking.time }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="detail">
+
+                        <span class="label">
+                            📦 Booking Status
+                        </span>
+
+
+                        <span class="value">
+
+                            {% if booking.status == "Delivered" %}
+
+                                🟢 Delivered
+
+                            {% elif booking.status == "Out for Delivery" %}
+
+                                🔵 Out for Delivery
+
+                            {% elif booking.status == "Cylinder Prepared" %}
+
+                                🟠 Cylinder Prepared
+
+                            {% elif booking.status == "Confirmed" %}
+
+                                🟣 Confirmed
+
+                            {% else %}
+
+                                ⏳ {{ booking.status }}
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     ADDRESS
+                ========================== -->
+
+                <div class="address">
+
+                    <span class="label">
+                        📍 Delivery Address
+                    </span>
+
+                    <span class="value">
+
+                        {{ booking.address }}
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- =========================
+                     ACTIONS
+                ========================== -->
+
+                <div class="actions">
+
+
+                    <span>
+                        🚚 Track your cylinder delivery
+                    </span>
+
+
+                    <a
+                        href="/track-delivery/{{ booking.id }}"
+                        class="track-btn"
+                    >
+
+                        🚚 Track Delivery →
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        {% endfor %}
+
+
+
+    {% else %}
+
+
+        <!-- =========================
+             EMPTY
+        ========================== -->
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                📭
+            </div>
+
+            <h2>
+                No Bookings Found
+            </h2>
+
+            <p>
+                You haven't placed any LPG cylinder
+                bookings yet.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+
+
+    <!-- =========================
+         INFO BAR
+    ========================== -->
+
+    {% if bookings %}
+
+        <div class="info-bar">
+
+            <div class="info-icon">
+                🔒
+            </div>
+
+            <div>
+
+                <strong>
+                    Your booking information is secure.
+                </strong>
+
+                <br>
+
+                <span>
+                    You can track the delivery status
+                    anytime from this page.
+                </span>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- =========================
+         BACK BUTTON
+    ========================== -->
+
+    <div class="bottom">
+
+        <a
+            href="/user-dashboard"
+            class="back-btn"
+        >
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
