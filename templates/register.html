@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | LPG NEXUS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #070b16;
+            --panel: rgba(17, 25, 45, .88);
+            --blue: #3987ff;
+            --cyan: #27d5e8;
+            --text: #f4f7ff;
+            --muted: #9aa8c1;
+            --border: rgba(255,255,255,.10);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 35px 16px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 15% 10%, rgba(33,105,255,.20), transparent 38%),
+                radial-gradient(ellipse at 90% 85%, rgba(0,206,220,.12), transparent 35%),
+                var(--bg);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .12;
+            background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+            background-size: 45px 45px;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: white;
+            font-size: 21px;
+            box-shadow: 0 7px 25px rgba(45,139,255,.3);
+        }
+
+        .top-login {
+            color: #cbd7ee;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid var(--border);
+            padding: 11px 18px;
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .top-login:hover {
+            border-color: var(--blue);
+            color: white;
+        }
+
+        .main-card {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            background: var(--panel);
+            box-shadow: 0 25px 90px rgba(0,0,0,.42);
+            backdrop-filter: blur(22px);
+        }
+
+        .side-panel {
+            position: relative;
+            padding: 48px 35px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(41,127,255,.35), transparent 45%),
+                linear-gradient(150deg, #10264b, #0b1428 75%);
+            border-right: 1px solid var(--border);
+        }
+
+        .side-panel::after {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            right: -100px;
+            bottom: -100px;
+            border: 1px solid rgba(80,174,255,.25);
+            border-radius: 50%;
+            box-shadow: 0 0 0 25px rgba(80,174,255,.04),
+                        0 0 0 55px rgba(80,174,255,.03);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            padding: 8px 12px;
+            border-radius: 30px;
+            color: #8cecff;
+            background: rgba(39,213,232,.10);
+            border: 1px solid rgba(39,213,232,.2);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .side-panel h1 {
+            margin: 28px 0 15px;
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.13;
+            letter-spacing: -1.7px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #55a2ff, #39e0e8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .side-panel p {
+            color: #aabbd5;
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        .benefits {
+            margin-top: 38px;
+            display: grid;
+            gap: 17px;
+        }
+
+        .benefit {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            color: #dce8ff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .benefit-icon {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: rgba(67,151,255,.15);
+            color: #67caff;
+        }
+
+        .form-panel {
+            padding: 38px 40px;
+        }
+
+        .form-heading h2 {
+            margin: 0 0 8px;
+            font-size: 25px;
+            letter-spacing: -.7px;
+        }
+
+        .form-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .role-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 26px 0 24px;
+        }
+
+        .role-option {
+            padding: 15px 12px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.025);
+            border-radius: 13px;
+            cursor: pointer;
+            color: #aebbd1;
+            text-align: left;
+            transition: .25s;
+            font-family: inherit;
+        }
+
+        .role-option strong {
+            display: block;
+            color: #eaf1ff;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .role-option small {
+            font-size: 10px;
+            color: #8e9db7;
+        }
+
+        .role-option.active {
+            border-color: var(--blue);
+            background: rgba(48,126,255,.13);
+            box-shadow: 0 0 0 1px rgba(48,126,255,.12);
+        }
+
+        .role-option.active strong { color: #78baff; }
+
+        .section-title {
+            margin: 24px 0 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #7dbaff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field { min-width: 0; }
+        .field.full { grid-column: 1 / -1; }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #c5d1e5;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 10px;
+            outline: none;
+            color: white;
+            background: rgba(4,10,23,.65);
+            font: 12px 'Inter', sans-serif;
+            transition: .2s;
+        }
+
+        input::placeholder, textarea::placeholder { color: #64728b; }
+
+        select option {
+            color: white;
+            background: #101a30;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #3987ff;
+            box-shadow: 0 0 0 3px rgba(57,135,255,.12);
+        }
+
+        textarea {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 65px; }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            color: #70b5ff;
+            background: transparent;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .strength {
+            height: 4px;
+            margin-top: 8px;
+            border-radius: 5px;
+            background: rgba(255,255,255,.09);
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0;
+            background: #ef6262;
+            transition: .25s;
+        }
+
+        .strength-text {
+            margin-top: 5px;
+            color: #8393ad;
+            font-size: 10px;
+        }
+
+        .checkline {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            margin: 18px 0;
+            color: #aab8ce;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .checkline input {
+            width: 15px;
+            height: 15px;
+            margin-top: 1px;
+            accent-color: var(--blue);
+        }
+
+        .checkline a { color: #70b5ff; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 11px;
+            background: linear-gradient(100deg, #2876f5, #16bcd5);
+            color: white;
+            font: 800 12px 'Inter', sans-serif;
+            letter-spacing: .7px;
+            cursor: pointer;
+            box-shadow: 0 9px 25px rgba(37,126,255,.22);
+            transition: .25s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 13px 30px rgba(37,126,255,.35);
+        }
+
+        .bottom-note {
+            margin-top: 19px;
+            text-align: center;
+            color: #8999b3;
+            font-size: 11px;
+        }
+
+        .bottom-note a {
+            color: #70b5ff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .alert {
+            padding: 12px 14px;
+            margin: 17px 0;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .alert.error {
+            color: #ffb8b8;
+            border: 1px solid rgba(255,80,80,.25);
+            background: rgba(255,80,80,.08);
+        }
+
+        .alert.success {
+            color: #9ff3c1;
+            border: 1px solid rgba(65,220,140,.25);
+            background: rgba(65,220,140,.08);
+        }
+
+        .agency-notice {
+            padding: 13px;
+            margin: 18px 0;
+            border: 1px solid rgba(255,184,74,.2);
+            background: rgba(255,184,74,.07);
+            color: #e9c58f;
+            border-radius: 10px;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .admin-card {
+            display: none;
+            padding: 25px 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .admin-lock {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 15px;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            background: rgba(255,183,74,.10);
+            font-size: 24px;
+        }
+
+        .admin-card h3 { margin: 0 0 8px; }
+        .admin-card p {
+            color: #9baac1;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .admin-card a {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 11px 22px;
+            border-radius: 9px;
+            color: white;
+            background: #2876f5;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 760px) {
+            body { padding: 18px 12px; }
+            .main-card { grid-template-columns: 1fr; }
+            .side-panel {
+                padding: 27px 25px;
+                border-right: 0;
+                border-bottom: 1px solid var(--border);
+            }
+            .side-panel h1 { margin-top: 18px; font-size: 31px; }
+            .benefits { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+            .form-panel { padding: 28px 22px; }
+        }
+
+        @media (max-width: 430px) {
+            .fields { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            .benefits { grid-template-columns: 1fr; }
+            .brand { font-size: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            LPG NEXUS
+        </div>
+        <a class="top-login" href="{{ url_for('login') }}">LOGIN →</a>
+    </header>
+
+    <main class="main-card">
+
+        <section class="side-panel">
+            <span class="eyebrow">NEXT GENERATION LPG PLATFORM</span>
+
+            <h1>
+                Join the<br>
+                <span class="gradient-text">NEXUS</span><br>
+                Network.
+            </h1>
+
+            <p>
+                A smarter way to manage your LPG connection.
+                Create your account and experience a connected,
+                convenient LPG service platform.
+            </p>
+
+            <div class="benefits">
+                <div class="benefit">
+                    <span class="benefit-icon">⌁</span>
+                    Smart LPG management
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">◈</span>
+                    Secure account access
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">↗</span>
+                    Easy booking experience
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    Connected services
+                </div>
+            </div>
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-heading">
+                <h2>Create your account</h2>
+                <p>Select your account type to get started with LPG NEXUS.</p>
+            </div>
+
+            {% if error %}
+                <div class="alert error">{{ error }}</div>
+            {% endif %}
+
+            {% if message %}
+                <div class="alert success">{{ message }}</div>
+            {% endif %}
+
+            <div class="role-switch">
+                <button type="button" class="role-option active" id="userTab" onclick="showRole('user')">
+                    <strong>👤 User Account</strong>
+                    <small>For LPG customers</small>
+                </button>
+
+                <button type="button" class="role-option" id="agencyTab" onclick="showRole('agency')">
+                    <strong>🏢 Agency Account</strong>
+                    <small>For LPG distributors</small>
+                </button>
+            </div>
+
+            <!-- USER REGISTRATION -->
+            <form id="userForm" method="POST" action="{{ url_for('register') }}">
+
+                <div class="section-title">Personal information</div>
+
+                <div class="fields">
+                    <div class="field full">
+                        <label>Full Name *</label>
+                        <input type="text" name="name" placeholder="Enter your full name" autocomplete="name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Mobile Number *</label>
+                        <input type="tel" name="mobile" placeholder="10-digit mobile number"
+                               inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+                               autocomplete="tel" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="you@example.com" autocomplete="email">
+                    </div>
+
+                    <div class="field full">
+                        <label>Username *</label>
+                        <input type="text" name="username" placeholder="Create a username"
+                               autocomplete="username" required>
+                    </div>
+
+                    <div class="field full">
+                        <label>Full Address *</label>
+                        <textarea name="address" placeholder="House number, street, city, state, PIN code" required></textarea>
+                    </div>
+                </div>
+
+                <div class="section-title">LPG connection details</div>
+
+                <div class="fields">
+                    <div class="field">
+                        <label>LPG Company *</label>
+                        <select name="lpg_brand" required>
+                            <option value="">Select company</option>
+                            <option value="HP Gas">HP Gas</option>
+                            <option value="Indane">Indane</option>
+                            <option value="Bharatgas">Bharatgas</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Connection Type *</label>
+                        <select name="customer_type" required>
+                            <option value="">Select type</option>
+                            <option value="Domestic">Domestic</option>
+                            <option value="Commercial">Commercial</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>ID Type</label>
+                        <select name="id_type">
+                            <option value="">Select ID type</option>
+                            <option value="Aadhaar">Aadhaar</option>
+                            <option value="PAN">PAN</option>
+                            <option value="Driving License">Driving License</option>
+                            <option value="Voter ID">Voter ID</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>ID Number</label>
+                        <input type="text" name="id_number" placeholder="Enter ID number">
+                    </div>
+                </div>
+
+                <div class="section-title">Account security</div>
+
+                <div class="fields">
+                    <div class="field">
+                        <label>Password *</label>
+                        <div class="password-wrap">
+                            <input type="password" id="userPassword" name="password"
+                                   placeholder="Create password" minlength="8"
+                                   autocomplete="new-password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('userPassword', this)">SHOW</button>
+                        </div>
+                        <div class="strength"><div class="strength-bar" id="strengthBar"></div></div>
+                        <div class="strength-text" id="strengthText">Password strength</div>
+                    </div>
+
+                    <div class="field">
+                        <label>Confirm Password *</label>
+                        <div class="password-wrap">
+                            <input type="password" id="userConfirm" name="confirm_password"
+                                   placeholder="Confirm password" minlength="8"
+                                   autocomplete="new-password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('userConfirm', this)">SHOW</button>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="checkline">
+                    <input type="checkbox" required>
+                    <span>I confirm that the information provided is correct and I agree to the platform's terms and conditions.</span>
+                </label>
+
+                <button class="submit-btn" type="submit">CREATE USER ACCOUNT →</button>
+
+                <div class="bottom-note">
+                    Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+                </div>
+            </form>
+
+            <!-- AGENCY REGISTRATION -->
+            <form id="agencyForm" class="hidden" method="POST" action="/agency-register">
+
+                <div class="agency-notice">
+                    <strong>Agency verification process</strong><br>
+                    Your application will be reviewed by the LPG NEXUS administrator.
+                    Your agency account will only be activated after approval.
+                </div>
+
+                <div class="section-title">Agency information</div>
+
+                <div class="fields">
+                    <div class="field full">
+                        <label>Agency / Distributor Name *</label>
+                        <input type="text" name="agency_name" placeholder="Enter registered agency name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Owner / Authorized Person *</label>
+                        <input type="text" name="owner_name" placeholder="Full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Mobile Number *</label>
+                        <input type="tel" name="mobile" placeholder="10-digit mobile number"
+                               inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" placeholder="agency@example.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label>LPG Company *</label>
+                        <select name="lpg_brand" required>
+                            <option value="">Select company</option>
+                            <option value="HP Gas">HP Gas</option>
+                            <option value="Indane">Indane</option>
+                            <option value="Bharatgas">Bharatgas</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label>Agency / Distributor Code *</label>
+                        <input type="text" name="agency_code" placeholder="Enter official distributor code" required>
+                    </div>
+
+                    <div class="field full">
+                        <label>Complete Agency Address *</label>
+                        <textarea name="address" placeholder="Agency address, city, state and PIN code" required></textarea>
+                    </div>
+                </div>
+
+                <div class="section-title">Login credentials</div>
+
+                <div class="fields">
+                    <div class="field full">
+                        <label>Choose Username *</label>
+                        <input type="text" name="username" placeholder="Create agency username" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Password *</label>
+                        <div class="password-wrap">
+                            <input type="password" id="agencyPassword" name="password"
+                                   placeholder="Create password" minlength="8" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('agencyPassword', this)">SHOW</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Confirm Password *</label>
+                        <div class="password-wrap">
+                            <input type="password" id="agencyConfirm" name="confirm_password"
+                                   placeholder="Confirm password" minlength="8" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('agencyConfirm', this)">SHOW</button>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="checkline">
+                    <input type="checkbox" required>
+                    <span>I confirm that I am authorized to submit this agency application and the details are accurate.</span>
+                </label>
+
+                <button class="submit-btn" type="submit">SUBMIT AGENCY APPLICATION →</button>
+
+                <div class="bottom-note">
+                    Already approved? <a href="{{ url_for('login') }}">Login here</a>
+                </div>
+            </form>
+
+            <!-- ADMIN ACCESS INFORMATION -->
+            <div class="admin-card" id="adminCard">
+                <div class="admin-lock">🔐</div>
+                <h3>Administrator Access</h3>
+                <p>
+                    Admin accounts cannot be created through public registration.
+                    Only an authorized administrator can create or manage admin access.
+                </p>
+                <a href="{{ url_for('login') }}">Go to Admin Login →</a>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script>
+    function showRole(role) {
+        const userForm = document.getElementById('userForm');
+        const agencyForm = document.getElementById('agencyForm');
+        const adminCard = document.getElementById('adminCard');
+        const userTab = document.getElementById('userTab');
+        const agencyTab = document.getElementById('agencyTab');
+
+        userForm.classList.add('hidden');
+        agencyForm.classList.add('hidden');
+        adminCard.style.display = 'none';
+
+        userTab.classList.remove('active');
+        agencyTab.classList.remove('active');
+
+        if (role === 'user') {
+            userForm.classList.remove('hidden');
+            userTab.classList.add('active');
+        } else if (role === 'agency') {
+            agencyForm.classList.remove('hidden');
+            agencyTab.classList.add('active');
+        } else {
+            adminCard.style.display = 'block';
+        }
+    }
+
+    function togglePassword(id, button) {
+        const field = document.getElementById(id);
+
+        if (field.type === 'password') {
+            field.type = 'text';
+            button.textContent = 'HIDE';
+        } else {
+            field.type = 'password';
+            button.textContent = 'SHOW';
+        }
+    }
+
+    const userPassword = document.getElementById('userPassword');
+    const strengthBar = document.getElementById('strengthBar');
+    const strengthText = document.getElementById('strengthText');
+
+    userPassword.addEventListener('input', function () {
+        const value = this.value;
+        let score = 0;
+
+        if (value.length >= 8) score++;
+        if (/[A-Z]/.test(value)) score++;
+        if (/[a-z]/.test(value)) score++;
+        if (/[0-9]/.test(value)) score++;
+        if (/[^A-Za-z0-9]/.test(value)) score++;
+
+        const widths = ['0%', '20%', '40%', '60%', '80%', '100%'];
+        const labels = [
+            'Password strength',
+            'Very weak',
+            'Weak',
+            'Fair',
+            'Strong',
+            'Very strong'
+        ];
+
+        strengthBar.style.width = widths[score];
+        strengthText.textContent = labels[score];
+
+        const colors = ['#ef6262', '#ef6262', '#f0a34b', '#e6ca55', '#44c98a', '#27d5a0'];
+        strengthBar.style.background = colors[score];
+    });
+
+    function checkPasswords(formId, passwordId, confirmId) {
+        const form = document.getElementById(formId);
+
+        form.addEventListener('submit', function (event) {
+            const password = document.getElementById(passwordId).value;
+            const confirm = document.getElementById(confirmId).value;
+
+            if (password !== confirm) {
+                event.preventDefault();
+                alert('Password aur Confirm Password match nahi kar rahe hain.');
+                return;
+            }
+
+            if (password.length < 8) {
+                event.preventDefault();
+                alert('Password kam se kam 8 characters ka hona chahiye.');
+            }
+        });
+    }
+
+    checkPasswords('userForm', 'userPassword', 'userConfirm');
+    checkPasswords('agencyForm', 'agencyPassword', 'agencyConfirm');
+</script>
+
+</body>
+</html>

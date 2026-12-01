@@ -1,0 +1,1744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <title>Agency Command Center | LPG NEXUS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #080d18;
+            --panel: #101827;
+            --panel-2: #141f30;
+            --panel-3: #19263a;
+            --border: rgba(148, 163, 184, .13);
+            --text: #edf4ff;
+            --muted: #8c9bb1;
+            --accent: #39d6c2;
+            --accent-2: #2da9f7;
+            --green: #35d39a;
+            --yellow: #f6c667;
+            --red: #fb7185;
+            --purple: #a78bfa;
+            --shadow: 0 18px 50px rgba(0,0,0,.22);
+            --sidebar-width: 258px;
+        }
+
+        body.light {
+            --bg: #f3f6fb;
+            --panel: #ffffff;
+            --panel-2: #f7f9fd;
+            --panel-3: #edf2f9;
+            --border: rgba(30, 50, 80, .12);
+            --text: #172438;
+            --muted: #718096;
+            --shadow: 0 15px 40px rgba(30,50,80,.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 80% 0%, rgba(45,169,247,.08), transparent 27%),
+                var(--bg);
+            color: var(--text);
+            font-family: "DM Sans", sans-serif;
+            min-height: 100vh;
+            transition: background .25s, color .25s;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button, a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .app-shell {
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: var(--sidebar-width);
+            padding: 25px 17px;
+            background: var(--panel);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: transform .3s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 27px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            color: #061a20;
+            background: linear-gradient(135deg, #4ce3ce, #42aef5);
+            font-size: 19px;
+            box-shadow: 0 8px 25px rgba(57,214,194,.2);
+        }
+
+        .brand-name {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -.5px;
+        }
+
+        .brand-sub {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 3px;
+        }
+
+        .workspace-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            padding: 25px 12px 12px;
+            text-transform: uppercase;
+        }
+
+        .nav-list {
+            display: grid;
+            gap: 6px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 13px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 11px;
+            transition: .2s;
+        }
+
+        .nav-link i {
+            width: 19px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent);
+            background: rgba(57,214,194,.09);
+        }
+
+        .nav-link.active {
+            box-shadow: inset 3px 0 var(--accent);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .agency-mini-card {
+            padding: 15px;
+            background: var(--panel-2);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .mini-label {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .mini-agency-name {
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .mini-brand {
+            display: inline-flex;
+            margin-top: 9px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            color: var(--accent);
+            background: rgba(57,214,194,.1);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .logout-link {
+            color: var(--red);
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: var(--sidebar-width);
+            padding: 27px 32px 45px;
+            max-width: 1800px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .menu-btn {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            color: var(--text);
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .page-title {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(22px, 3vw, 29px);
+            font-weight: 700;
+            letter-spacing: -.8px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            color: var(--text);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .icon-btn:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 10px 13px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 12px var(--green);
+        }
+
+        /* WELCOME */
+
+        .welcome-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 29px 30px;
+            border: 1px solid rgba(57,214,194,.2);
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(57,214,194,.2), transparent 30%),
+                linear-gradient(115deg, #10283a, #102034 60%, #122d3b);
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        body.light .welcome-panel {
+            background:
+                radial-gradient(circle at 85% 20%, rgba(57,214,194,.2), transparent 30%),
+                linear-gradient(115deg, #e4fbf7, #eaf3ff);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+
+        .welcome-tag {
+            display: inline-flex;
+            gap: 7px;
+            align-items: center;
+            color: var(--accent);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .welcome-title {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(23px, 3vw, 34px);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 9px;
+        }
+
+        .welcome-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .welcome-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 19px;
+        }
+
+        .meta-chip {
+            padding: 8px 11px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: rgba(255,255,255,.06);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .welcome-art {
+            position: absolute;
+            right: 6%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 145px;
+            height: 145px;
+            border: 1px solid rgba(57,214,194,.22);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: rgba(57,214,194,.7);
+            font-size: 65px;
+            box-shadow: 0 0 0 17px rgba(57,214,194,.035),
+                        0 0 0 36px rgba(57,214,194,.025);
+        }
+
+        /* SECTION */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 29px 0 15px;
+        }
+
+        .section-title {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .text-link {
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* STATS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0,1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            padding: 19px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: transform .2s, border-color .2s;
+            min-width: 0;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(57,214,194,.4);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+        }
+
+        .icon-cyan { color: var(--accent); background: rgba(57,214,194,.12); }
+        .icon-blue { color: var(--accent-2); background: rgba(45,169,247,.12); }
+        .icon-yellow { color: var(--yellow); background: rgba(246,198,103,.12); }
+        .icon-green { color: var(--green); background: rgba(53,211,154,.12); }
+
+        .stat-value {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 29px;
+            font-weight: 700;
+            margin-top: 14px;
+        }
+
+        .stat-foot {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        /* GRID PANELS */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(280px, .85fr);
+            gap: 17px;
+            margin-top: 20px;
+        }
+
+        .panel {
+            min-width: 0;
+            padding: 20px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .panel-title {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .panel-description {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .stock-number {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 35px;
+            font-weight: 700;
+            margin: 14px 0 4px;
+        }
+
+        .stock-unit {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .stock-track {
+            height: 8px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--panel-3);
+            margin: 19px 0 10px;
+        }
+
+        .stock-track span {
+            display: block;
+            height: 100%;
+            width: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+
+        .stock-note {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .stock-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 19px;
+        }
+
+        .field {
+            width: 100%;
+            min-width: 0;
+            background: var(--panel-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 12px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .field:focus {
+            border-color: var(--accent);
+        }
+
+        .stock-form .field:first-child {
+            grid-column: 1 / -1;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(120deg, #39d6c2, #2da9f7);
+            color: #06202a;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-soft {
+            background: var(--panel-3);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-soft:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .stock-form button {
+            width: 100%;
+        }
+
+        /* STATUS BREAKDOWN */
+
+        .status-list {
+            display: grid;
+            gap: 17px;
+        }
+
+        .status-item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .status-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-count {
+            font-weight: 800;
+        }
+
+        .status-bar {
+            height: 6px;
+            background: var(--panel-3);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .status-bar span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+        }
+
+        /* QUICK ACTIONS */
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 12px;
+        }
+
+        .quick-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--panel);
+            transition: .2s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(57,214,194,.45);
+        }
+
+        .quick-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            border-radius: 11px;
+            color: var(--accent);
+            background: rgba(57,214,194,.1);
+        }
+
+        .quick-title {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .quick-sub {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        /* BOOKINGS */
+
+        .table-panel {
+            margin-top: 20px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .table-toolbar {
+            padding: 19px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-tools {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .search-input {
+            width: 220px;
+            padding-left: 32px;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            padding: 13px 17px;
+            text-align: left;
+            color: var(--muted);
+            background: var(--panel-2);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 17px;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background .15s;
+        }
+
+        tbody tr:hover {
+            background: rgba(57,214,194,.035);
+        }
+
+        .booking-id {
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .customer-name {
+            font-weight: 700;
+        }
+
+        .muted-cell {
+            color: var(--muted);
+            margin-top: 4px;
+            font-size: 10px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 9px;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status-confirmed { color: var(--yellow); background: rgba(246,198,103,.12); }
+        .status-prepared { color: var(--accent-2); background: rgba(45,169,247,.12); }
+        .status-delivery { color: var(--purple); background: rgba(167,139,250,.13); }
+        .status-delivered { color: var(--green); background: rgba(53,211,154,.12); }
+        .status-other { color: var(--muted); background: var(--panel-3); }
+
+        .action-select {
+            min-width: 145px;
+            padding: 8px;
+            font-size: 10px;
+        }
+
+        .empty-state {
+            padding: 45px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 30px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 10px;
+            padding: 25px 3px 0;
+        }
+
+        .footer strong {
+            color: var(--accent);
+        }
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 300;
+            padding: 13px 17px;
+            border-radius: 12px;
+            background: var(--panel-3);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            color: var(--text);
+            font-size: 12px;
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: .25s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 90;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1150px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0,1fr));
+            }
+
+            .quick-grid {
+                grid-template-columns: repeat(2, minmax(0,1fr));
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .overlay.show {
+                display: block;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px;
+            }
+
+            .menu-btn {
+                display: grid;
+                place-items: center;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main {
+                padding: 16px 13px 30px;
+            }
+
+            .topbar {
+                margin-bottom: 20px;
+            }
+
+            .live-indicator {
+                display: none;
+            }
+
+            .welcome-panel {
+                padding: 22px 19px;
+            }
+
+            .welcome-art {
+                right: -35px;
+                opacity: .22;
+            }
+
+            .stats-grid {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .stat-value {
+                font-size: 24px;
+            }
+
+            .stat-label {
+                font-size: 10px;
+            }
+
+            .stat-icon {
+                width: 31px;
+                height: 31px;
+                font-size: 12px;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+            .table-toolbar {
+                padding: 15px;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .table-tools,
+            .search-wrap {
+                width: 100%;
+            }
+
+            .table-tools .field {
+                flex: 1;
+            }
+
+            .footer {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+            </div>
+            <div>
+                <div class="brand-name">LPG NEXUS</div>
+                <div class="brand-sub">AGENCY NETWORK</div>
+            </div>
+        </div>
+
+        <div class="workspace-label">Workspace</div>
+
+        <nav class="nav-list">
+            <a href="#overview" class="nav-link active">
+                <i class="fa-solid fa-grid-2"></i>
+                Overview
+            </a>
+
+            <a href="#bookings" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                Booking Operations
+            </a>
+
+            <a href="#inventory" class="nav-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory Control
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                Performance
+            </a>
+        </nav>
+
+        <div class="workspace-label">Account</div>
+
+        <nav class="nav-list">
+            <a href="/logout" class="nav-link logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Secure Logout
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="agency-mini-card">
+                <div class="mini-label">Signed in as</div>
+                <div class="mini-agency-name">
+                    {{ agency.name }}
+                </div>
+                <span class="mini-brand">{{ agency.brand }}</span>
+            </div>
+
+            <div style="padding:0 10px;color:var(--muted);font-size:10px;">
+                <i class="fa-solid fa-shield-halved" style="color:var(--green);"></i>
+                Agency workspace
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="overview">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <div class="eyebrow">Agency Operations</div>
+                    <h1 class="page-title">Agency Command Center</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    ACCOUNT ACTIVE
+                </div>
+
+                <button class="icon-btn" onclick="toggleTheme()" title="Change theme">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+
+                <button class="icon-btn" onclick="window.location.reload()" title="Refresh dashboard">
+                    <i class="fa-solid fa-rotate"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome-panel">
+            <div class="welcome-content">
+                <div class="welcome-tag">
+                    <i class="fa-solid fa-circle-check"></i>
+                    YOUR AGENCY WORKSPACE
+                </div>
+
+                <h2 class="welcome-title">
+                    Welcome back, {{ agency.name }}
+                </h2>
+
+                <p class="welcome-description">
+                    Manage your LPG operations, monitor your available cylinder
+                    inventory and process customer deliveries from one place.
+                </p>
+
+                <div class="welcome-meta">
+                    <span class="meta-chip">
+                        <i class="fa-solid fa-building"></i>
+                        {{ agency.brand }}
+                    </span>
+
+                    <span class="meta-chip">
+                        <i class="fa-solid fa-location-dot"></i>
+                        {{ agency.address or "Address not available" }}
+                    </span>
+
+                    <span class="meta-chip">
+                        <i class="fa-solid fa-box"></i>
+                        {{ stock }} cylinders in stock
+                    </span>
+                </div>
+            </div>
+
+            <div class="welcome-art">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+            </div>
+        </section>
+
+        <!-- KPI CARDS -->
+        <div class="section-heading">
+            <div>
+                <h2 class="section-title">Operations Overview</h2>
+                <p class="section-subtitle">Live totals from your agency's current records</p>
+            </div>
+        </div>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Bookings</span>
+                    <span class="stat-icon icon-cyan">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </span>
+                </div>
+                <div class="stat-value">{{ total_bookings }}</div>
+                <div class="stat-foot">Bookings assigned to this agency</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Awaiting Processing</span>
+                    <span class="stat-icon icon-yellow">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </span>
+                </div>
+                <div class="stat-value">{{ pending_bookings }}</div>
+                <div class="stat-foot">Confirmed or pending bookings</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Out for Delivery</span>
+                    <span class="stat-icon icon-blue">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </span>
+                </div>
+                <div class="stat-value">{{ delivery_bookings }}</div>
+                <div class="stat-foot">Currently marked for delivery</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Delivered</span>
+                    <span class="stat-icon icon-green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </span>
+                </div>
+                <div class="stat-value">{{ delivered_bookings }}</div>
+                <div class="stat-foot">Successfully delivered bookings</div>
+            </article>
+
+        </section>
+
+        <!-- INVENTORY + STATUS -->
+        <div class="content-grid" id="inventory">
+
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3 class="panel-title">Inventory Control</h3>
+                        <p class="panel-description">Your agency's available cylinder stock</p>
+                    </div>
+                    <span class="stat-icon icon-cyan">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </span>
+                </div>
+
+                <div class="mini-label">AVAILABLE CYLINDERS</div>
+                <div class="stock-number">{{ stock }}</div>
+                <div class="stock-unit">Units currently recorded in inventory</div>
+
+                <div class="stock-track">
+                    <span></span>
+                </div>
+
+                <p class="stock-note">
+                    This figure reflects the stock value stored for your agency.
+                    Update it whenever stock is received or dispatched.
+                </p>
+
+                <form class="stock-form" action="/agency/update-stock" method="POST">
+
+                    <input
+                        class="field"
+                        type="number"
+                        name="quantity"
+                        min="1"
+                        max="100000"
+                        placeholder="Enter cylinder quantity"
+                        required
+                    >
+
+                    <button class="btn btn-primary" type="submit" name="action" value="add">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Stock
+                    </button>
+
+                    <button class="btn btn-soft" type="submit" name="action" value="remove">
+                        <i class="fa-solid fa-minus"></i>
+                        Remove Stock
+                    </button>
+
+                </form>
+            </section>
+
+            <section class="panel" id="analytics">
+                <div class="panel-header">
+                    <div>
+                        <h3 class="panel-title">Booking Status</h3>
+                        <p class="panel-description">Current distribution of your bookings</p>
+                    </div>
+                    <span class="stat-icon icon-blue">
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </span>
+                </div>
+
+                {% set total = total_bookings if total_bookings > 0 else 1 %}
+
+                <div class="status-list">
+
+                    <div>
+                        <div class="status-item-top">
+                            <span class="status-name">
+                                <span class="status-dot" style="background:#f6c667;"></span>
+                                Awaiting processing
+                            </span>
+                            <span class="status-count">{{ pending_bookings }}</span>
+                        </div>
+                        <div class="status-bar">
+                            <span data-percent="{{ (pending_bookings / total_bookings * 100)|round }}" style="width: 0%; background: #f6c667;"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="status-item-top">
+                            <span class="status-name">
+                                <span class="status-dot" style="background:#2da9f7;"></span>
+                                Cylinder prepared
+                            </span>
+                            <span class="status-count">{{ prepared_bookings }}</span>
+                        </div>
+                        <div class="status-bar">
+                            <span style="width:{{ (prepared_bookings / total * 100)|round }}%;background:#2da9f7;"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="status-item-top">
+                            <span class="status-name">
+                                <span class="status-dot" style="background:#a78bfa;"></span>
+                                Out for delivery
+                            </span>
+                            <span class="status-count">{{ delivery_bookings }}</span>
+                        </div>
+                        <div class="status-bar">
+                            <span style="width:{{ (delivery_bookings / total * 100)|round }}%;background:#a78bfa;"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="status-item-top">
+                            <span class="status-name">
+                                <span class="status-dot" style="background:#35d39a;"></span>
+                                Delivered
+                            </span>
+                            <span class="status-count">{{ delivered_bookings }}</span>
+                        </div>
+                        <div class="status-bar">
+                            <span style="width:{{ (delivered_bookings / total * 100)|round }}%;background:#35d39a;"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="section-heading">
+            <div>
+                <h2 class="section-title">Quick Operations</h2>
+                <p class="section-subtitle">Jump directly to your daily tasks</p>
+            </div>
+        </div>
+
+        <section class="quick-grid">
+
+            <a href="#bookings" class="quick-card">
+                <span class="quick-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </span>
+                <span>
+                    <div class="quick-title">Manage Bookings</div>
+                    <div class="quick-sub">Review assigned orders</div>
+                </span>
+            </a>
+
+            <a href="#inventory" class="quick-card">
+                <span class="quick-icon">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </span>
+                <span>
+                    <div class="quick-title">Update Inventory</div>
+                    <div class="quick-sub">Add or remove stock</div>
+                </span>
+            </a>
+
+            <a href="#analytics" class="quick-card">
+                <span class="quick-icon">
+                    <i class="fa-solid fa-chart-column"></i>
+                </span>
+                <span>
+                    <div class="quick-title">View Performance</div>
+                    <div class="quick-sub">Check booking distribution</div>
+                </span>
+            </a>
+
+        </section>
+
+        <!-- BOOKINGS TABLE -->
+        <section class="panel table-panel" id="bookings">
+
+            <div class="table-toolbar">
+                <div>
+                    <h3 class="panel-title">Booking Operations</h3>
+                    <p class="panel-description">Process and update your agency's assigned bookings</p>
+                </div>
+
+                <div class="table-tools">
+
+                    <div class="search-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            class="field search-input"
+                            id="bookingSearch"
+                            type="search"
+                            placeholder="Search booking or customer..."
+                            oninput="filterBookings()"
+                        >
+                    </div>
+
+                    <select class="field" id="statusFilter" onchange="filterBookings()">
+                        <option value="">All statuses</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="cylinder prepared">Cylinder Prepared</option>
+                        <option value="out for delivery">Out for Delivery</option>
+                        <option value="delivered">Delivered</option>
+                    </select>
+
+                    <button class="btn btn-soft" type="button" onclick="exportBookings()">
+                        <i class="fa-solid fa-file-csv"></i>
+                        Export CSV
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="table-scroll">
+                <table id="bookingTable">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Delivery Address</th>
+                            <th>Schedule</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingTableBody">
+
+                    {% for booking in bookings %}
+                        <tr
+                            data-search="{{ (booking.id ~ ' ' ~ booking.username ~ ' ' ~ booking.address)|lower }}"
+                            data-status="{{ (booking.status or '')|lower }}"
+                        >
+                            <td>
+                                <span class="booking-id">{{ booking.id }}</span>
+                            </td>
+
+                            <td>
+                                <div class="customer-name">
+                                    {{ booking.username or "Customer" }}
+                                </div>
+                                <div class="muted-cell">{{ booking.brand }}</div>
+                            </td>
+
+                            <td style="max-width:220px;">
+                                {{ booking.address or "Address not available" }}
+                            </td>
+
+                            <td>
+                                <div>{{ booking.date or "Not scheduled" }}</div>
+                                <div class="muted-cell">{{ booking.time or "" }}</div>
+                            </td>
+
+                            <td>{{ booking.payment or "Not specified" }}</td>
+
+                            <td>
+                                {% set s = (booking.status or '')|lower %}
+
+                                {% if s == 'confirmed' or s == 'pending' %}
+                                    <span class="status-pill status-confirmed">
+                                        <i class="fa-solid fa-clock"></i>
+                                        {{ booking.status }}
+                                    </span>
+                                {% elif s == 'cylinder prepared' %}
+                                    <span class="status-pill status-prepared">
+                                        <i class="fa-solid fa-box"></i>
+                                        {{ booking.status }}
+                                    </span>
+                                {% elif s == 'out for delivery' %}
+                                    <span class="status-pill status-delivery">
+                                        <i class="fa-solid fa-truck"></i>
+                                        {{ booking.status }}
+                                    </span>
+                                {% elif s == 'delivered' %}
+                                    <span class="status-pill status-delivered">
+                                        <i class="fa-solid fa-check"></i>
+                                        {{ booking.status }}
+                                    </span>
+                                {% else %}
+                                    <span class="status-pill status-other">
+                                        {{ booking.status or "Unknown" }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <select
+                                    class="field action-select"
+                                    onchange="updateBookingStatus(this, '{{ booking.id|urlencode }}')"
+                                    aria-label="Update booking status"
+                                >
+                                    <option value="">Change status</option>
+                                    <option value="Confirmed">Confirmed</option>
+                                    <option value="Cylinder Prepared">Cylinder Prepared</option>
+                                    <option value="Out for Delivery">Out for Delivery</option>
+                                    <option value="Delivered">Delivered</option>
+                                </select>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-inbox"></i>
+                                    <h3>No bookings assigned yet</h3>
+                                    <p>New bookings assigned to your agency will appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="noSearchResults" class="empty-state" style="display:none;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>No matching bookings</h3>
+                <p>Try another booking ID or customer name.</p>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>© 2026 <strong>LPG NEXUS</strong> · Agency Operations</span>
+            <span>Secure agency workspace · Data from your agency records</span>
+        </footer>
+
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    // -----------------------------------------------------
+    // SIDEBAR
+    // -----------------------------------------------------
+
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("open");
+        document.getElementById("overlay").classList.toggle("show");
+    }
+
+    function closeSidebar() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("overlay").classList.remove("show");
+    }
+
+    document.querySelectorAll(".nav-link, .quick-card").forEach(link => {
+        link.addEventListener("click", () => {
+            if (window.innerWidth <= 900) closeSidebar();
+        });
+    });
+
+    // -----------------------------------------------------
+    // THEME
+    // -----------------------------------------------------
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light", theme === "light");
+
+        const icon = document.getElementById("themeIcon");
+        if (icon) {
+            icon.className = theme === "light"
+                ? "fa-solid fa-sun"
+                : "fa-solid fa-moon";
+        }
+    }
+
+    function toggleTheme() {
+        const nextTheme = document.body.classList.contains("light")
+            ? "dark"
+            : "light";
+
+        localStorage.setItem("lpg-agency-theme", nextTheme);
+        applyTheme(nextTheme);
+    }
+
+    applyTheme(localStorage.getItem("lpg-agency-theme") || "dark");
+
+    // -----------------------------------------------------
+    // BOOKING FILTER
+    // -----------------------------------------------------
+
+    function filterBookings() {
+        const search = document.getElementById("bookingSearch")
+            .value.trim().toLowerCase();
+
+        const status = document.getElementById("statusFilter")
+            .value.trim().toLowerCase();
+
+        const rows = document.querySelectorAll("#bookingTableBody tr[data-search]");
+        let visible = 0;
+
+        rows.forEach(row => {
+            const searchText = row.dataset.search || "";
+            const rowStatus = row.dataset.status || "";
+
+            const searchMatch = !search || searchText.includes(search);
+            const statusMatch = !status || rowStatus === status;
+
+            const show = searchMatch && statusMatch;
+            row.style.display = show ? "" : "none";
+
+            if (show) visible++;
+        });
+
+        const noResults = document.getElementById("noSearchResults");
+        noResults.style.display = rows.length && visible === 0 ? "block" : "none";
+    }
+
+    // -----------------------------------------------------
+    // STATUS UPDATE
+    // -----------------------------------------------------
+
+    function updateBookingStatus(select, bookingId) {
+        const status = select.value;
+
+        if (!status) return;
+
+        const confirmed = confirm(
+            "Update booking " + bookingId + " to '" + status + "'?"
+        );
+
+        if (!confirmed) {
+            select.value = "";
+            return;
+        }
+
+        window.location.href =
+            "/update-status/" +
+            encodeURIComponent(bookingId) +
+            "/" +
+            encodeURIComponent(status);
+    }
+
+    // -----------------------------------------------------
+    // CSV EXPORT
+    // -----------------------------------------------------
+
+    function exportBookings() {
+        const rows = Array.from(
+            document.querySelectorAll("#bookingTable tbody tr[data-search]")
+        ).filter(row => row.style.display !== "none");
+
+        if (!rows.length) {
+            showToast("There are no bookings to export.");
+            return;
+        }
+
+        const data = [
+            ["Booking ID", "Customer", "Brand", "Address", "Date", "Time", "Payment", "Status"]
+        ];
+
+        rows.forEach(row => {
+            const cells = row.querySelectorAll("td");
+            const status = cells[5].innerText.trim();
+
+            data.push([
+                cells[0].innerText.trim(),
+                cells[1].querySelector(".customer-name")?.innerText.trim() || "",
+                cells[1].querySelector(".muted-cell")?.innerText.trim() || "",
+                cells[2].innerText.trim(),
+                cells[3].innerText.trim(),
+                "",
+                cells[4].innerText.trim(),
+                status
+            ]);
+        });
+
+        const csv = data.map(row =>
+            row.map(value =>
+                '"' + String(value).replace(/"/g, '""') + '"'
+            ).join(",")
+        ).join("\r\n");
+
+        const blob = new Blob(["\uFEFF" + csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "lpg-nexus-agency-bookings.csv";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+        showToast("Booking CSV exported.");
+    }
+
+    // -----------------------------------------------------
+    // TOAST
+    // -----------------------------------------------------
+
+    let toastTimer;
+
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2600);
+    }
+
+    // -----------------------------------------------------
+    // ACTIVE NAVIGATION
+    // -----------------------------------------------------
+
+    const navLinks = document.querySelectorAll(".nav-link[href^='#']");
+
+    navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.forEach(item => item.classList.remove("active"));
+            link.classList.add("active");
+        });
+    });
+</script>
+<script>
+document.querySelectorAll(".status-bar span").forEach(bar => {
+    const percentage = Number(bar.dataset.percent || 0);
+    const safePercentage = Math.max(0, Math.min(100, percentage));
+
+    requestAnimationFrame(() => {
+        bar.style.width = safePercentage + "%";
+    });
+});
+</script>
+
+</body>
+</html>

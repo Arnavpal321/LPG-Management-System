@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>New LPG Connection</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        .header {
+            background: #1565c0;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.10);
+        }
+
+        h2 {
+            color: #1565c0;
+            margin-top: 0;
+        }
+
+        .section-title {
+            margin-top: 28px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e3eaf3;
+            color: #1565c0;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #1565c0;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .brand-box,
+        .process-box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .process-box {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .option {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            background: #fafafa;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            border-color: #1565c0;
+            background: #f1f7ff;
+        }
+
+        .option input {
+            width: auto;
+            margin-right: 6px;
+        }
+
+        /* Already Connected */
+
+        .already-connected {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            cursor: not-allowed;
+            opacity: 0.75;
+        }
+
+        .already-connected:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .already-connected input {
+            cursor: not-allowed;
+        }
+
+        .brand-name {
+            display: block;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .connected-badge {
+            display: block;
+            margin-top: 7px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .apply-badge {
+            display: block;
+            margin-top: 7px;
+            color: #1565c0;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .brand-status-note {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 7px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .document-box {
+            background: #f8fafc;
+            border: 1px solid #dfe6ee;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .document-box small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+        }
+
+        .required {
+            color: red;
+        }
+
+        .note {
+            background: #fff8e1;
+            border-left: 4px solid #ffb300;
+            padding: 12px;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #1565c0;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #1565c0;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width:600px) {
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-box {
+                grid-template-columns: 1fr;
+            }
+
+            .process-box {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h1>🔥 New LPG Connection</h1>
+
+    <p>
+        Apply for HP Gas, Indane or Bharatgas
+    </p>
+
+</div>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>New Connection Application</h2>
+
+
+        <form action="/apply-connection"
+              method="POST"
+              enctype="multipart/form-data"
+              onsubmit="return validateGasBrand();">
+
+
+            <!-- =====================================================
+                 APPLICANT DETAILS
+            ====================================================== -->
+
+            <h3 class="section-title">
+                👤 Applicant Details
+            </h3>
+
+
+            <label>
+                Applicant Name
+                <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ user.name if user else '' }}"
+                required
+            >
+
+
+            <div class="row">
+
+                <div>
+
+                    <label>
+                        Mobile Number
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        name="mobile"
+                        value="{{ user.mobile if user else '' }}"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ user.email if user else '' }}"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+                 GAS CONNECTION
+            ====================================================== -->
+
+            <h3 class="section-title">
+                🔥 Gas Connection Details
+            </h3>
+
+
+            <label>
+                Select Gas Brand
+                <span class="required">*</span>
+            </label>
+
+
+            {#
+                app.py should send:
+
+                connected_brands = ["Indane"]
+
+                or
+
+                connected_brands = ["HP Gas", "Indane"]
+
+                If a brand is already connected,
+                it will show "Already Connected".
+
+                Other brands remain available for application.
+            #}
+
+
+            {% set connected = connected_brands|default([]) %}
+
+
+            <div class="brand-box">
+
+
+                <!-- ================= HP GAS ================= -->
+
+                {% if "HP Gas" in connected %}
+
+                    <label class="option already-connected">
+
+                        <input
+                            type="radio"
+                            name="gas_brand"
+                            value="HP Gas"
+                            disabled
+                        >
+
+                        <span class="brand-name">
+                            HP Gas
+                        </span>
+
+                        <span class="connected-badge">
+                            ✓ Already Connected
+                        </span>
+
+                    </label>
+
+                {% else %}
+
+                    <label class="option">
+
+                        <input
+                            type="radio"
+                            name="gas_brand"
+                            value="HP Gas"
+                            required
+                        >
+
+                        <span class="brand-name">
+                            HP Gas
+                        </span>
+
+                        <span class="apply-badge">
+                            Apply for New Connection
+                        </span>
+
+                    </label>
+
+                {% endif %}
+
+
+                <!-- ================= INDANE ================= -->
+
+                {% if "Indane" in connected %}
+
+                    <label class="option already-connected">
+
+                        <input
+                            type="radio"
+                            name="gas_brand"
+                            value="Indane"
+                            disabled
+                        >
+
+                        <span class="brand-name">
+                            Indane
+                        </span>
+
+                        <span class="connected-badge">
+                            ✓ Already Connected
+                        </span>
+
+                    </label>
+
+                {% else %}
+
+                    <label class="option">
+
+                        <input
+                            type="radio"
+                            name="gas_brand"
+                            value="Indane"
+                            required
+                        >
+
+                        <span class="brand-name">
+                            Indane
+                        </span>
+
+                        <span class="apply-badge">
+                            Apply for New Connection
+                        </span>
+
+                    </label>
+
+                {% endif %}
+
+
+                <!-- ================= BHARATGAS ================= -->
+
+                {% if "Bharatgas" in connected %}
+
+                    <label class="option already-connected">
+
+                        <input
+                            type="radio"
+                            name="gas_brand"
+                            value="Bharatgas"
+                            disabled
+                        >
+
+                        <span class="brand-name">
+                            Bharatgas
+                        </span>
+
+                        <span class="connected-badge">
+                            ✓ Already Connected
+                        </span>
+
+                    </label>
+
+                {% else %}
+
+                    <label class="option">
+
+                        <input
+                            type="radio"
+                            name="gas_brand"
+                            value="Bharatgas"
+                            required
+                        >
+
+                        <span class="brand-name">
+                            Bharatgas
+                        </span>
+
+                        <span class="apply-badge">
+                            Apply for New Connection
+                        </span>
+
+                    </label>
+
+                {% endif %}
+
+
+            </div>
+
+
+            {% if connected %}
+
+                <div class="brand-status-note">
+
+                    Your existing LPG connection(s) are marked as
+                    <strong>Already Connected</strong>.
+
+                    You can apply only for another available LPG brand.
+
+                </div>
+
+            {% else %}
+
+                <div class="brand-status-note">
+
+                    No existing LPG connection found.
+
+                    You can apply for any available LPG brand.
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- =====================================================
+                 APPLICATION PROCESS
+            ====================================================== -->
+
+            <label>
+                Application Process
+                <span class="required">*</span>
+            </label>
+
+
+            <div class="process-box">
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="process_type"
+                        value="Online"
+                        required
+                    >
+
+                    💻 Online Application
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="process_type"
+                        value="Offline"
+                    >
+
+                    📝 Offline Application
+
+                </label>
+
+
+            </div>
+
+
+            <!-- =====================================================
+                 ADDRESS
+            ====================================================== -->
+
+            <h3 class="section-title">
+                📍 Address Details
+            </h3>
+
+
+            <label>
+                Complete Address
+                <span class="required">*</span>
+            </label>
+
+
+            <textarea
+                name="address"
+                required
+                placeholder="House No., Village/Street, Area..."
+            >{{ user.address if user else '' }}</textarea>
+
+
+            <div class="row">
+
+                <div>
+
+                    <label>
+                        City
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="city"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        State
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="state"
+                        value="Uttar Pradesh"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <label>
+                Pincode
+                <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                name="pincode"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                placeholder="6 digit pincode"
+                required
+            >
+
+
+            <!-- =====================================================
+                 ID DETAILS
+            ====================================================== -->
+
+            <h3 class="section-title">
+                🪪 Identity Details
+            </h3>
+
+
+            <div class="document-box">
+
+
+                <label>
+                    ID Proof Type
+                    <span class="required">*</span>
+                </label>
+
+
+                <select name="id_type" required>
+
+                    <option value="">
+                        -- Select ID Proof --
+                    </option>
+
+                    <option value="Aadhaar Card">
+                        Aadhaar Card
+                    </option>
+
+                    <option value="Voter ID">
+                        Voter ID
+                    </option>
+
+                    <option value="Driving Licence">
+                        Driving Licence
+                    </option>
+
+                    <option value="Passport">
+                        Passport
+                    </option>
+
+                    <option value="PAN Card">
+                        PAN Card
+                    </option>
+
+                </select>
+
+
+                <label>
+                    ID Number
+                    <span class="required">*</span>
+                </label>
+
+
+                <input
+                    type="text"
+                    name="id_number"
+                    placeholder="Enter ID number"
+                    required
+                >
+
+
+            </div>
+
+
+            <!-- =====================================================
+                 ID PROOF
+            ====================================================== -->
+
+            <div class="document-box">
+
+                <label>
+                    Upload ID Proof
+                    <span class="required">*</span>
+                </label>
+
+
+                <input
+                    type="file"
+                    name="id_proof"
+                    accept=".jpg,.jpeg,.png,.pdf"
+                    required
+                >
+
+
+                <small>
+                    Allowed: JPG, JPEG, PNG or PDF.
+                    Maximum file size: 15 MB.
+                </small>
+
+            </div>
+
+
+            <!-- =====================================================
+                 ADDRESS PROOF
+            ====================================================== -->
+
+            <div class="document-box">
+
+                <label>
+                    Upload Address Proof
+                    <span class="required">*</span>
+                </label>
+
+
+                <input
+                    type="file"
+                    name="address_proof"
+                    accept=".jpg,.jpeg,.png,.pdf"
+                    required
+                >
+
+
+                <small>
+                    Electricity bill, voter ID,
+                    rent agreement or other valid address proof.
+                </small>
+
+            </div>
+
+
+            <!-- =====================================================
+                 PHOTO
+            ====================================================== -->
+
+            <div class="document-box">
+
+                <label>
+                    Applicant Photo
+                    <span class="required">*</span>
+                </label>
+
+
+                <input
+                    type="file"
+                    name="photo"
+                    accept=".jpg,.jpeg,.png"
+                    required
+                >
+
+
+                <small>
+                    Allowed: JPG, JPEG or PNG.
+                </small>
+
+            </div>
+
+
+            <!-- =====================================================
+                 INFORMATION
+            ====================================================== -->
+
+            <div class="note">
+
+                <strong>Important:</strong>
+
+                <br><br>
+
+                Please upload clear and readable documents.
+
+                <br>
+
+                Your application will be stored in the
+                LPG Management System and verified by
+                the admin/agency.
+
+                <br><br>
+
+                A brand marked
+                <strong>Already Connected</strong>
+                cannot be selected again.
+
+            </div>
+
+
+            <!-- =====================================================
+                 SUBMIT
+            ====================================================== -->
+
+            <button type="submit">
+
+                ✅ Apply for New LPG Connection
+
+            </button>
+
+
+        </form>
+
+
+        <a href="/user-dashboard"
+           class="back">
+
+            ← Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+</div>
+
+
+<script>
+
+function validateGasBrand() {
+
+    const selected =
+        document.querySelector(
+            'input[name="gas_brand"]:checked'
+        );
+
+
+    if (!selected) {
+
+        alert(
+            "Please select an available LPG brand."
+        );
+
+        return false;
+
+    }
+
+
+    if (selected.disabled) {
+
+        alert(
+            "This LPG brand is already connected to your account."
+        );
+
+        return false;
+
+    }
+
+
+    return true;
+
+}
+
+</script>
+
+
+</body>
+
+</html>

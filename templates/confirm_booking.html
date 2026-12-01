@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Confirm Booking - LPG Management</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef7ff, #fff5f7);
+            color: #17233c;
+            padding: 25px 15px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #102342;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .dashboard-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* TITLE */
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-title .cylinder {
+            font-size: 65px;
+            margin-bottom: 5px;
+        }
+
+        .page-title h1 {
+            color: #102f68;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #718096;
+            font-size: 16px;
+        }
+
+        /* CARD */
+
+        .card {
+            background: rgba(255,255,255,0.97);
+            padding: 30px;
+            margin-bottom: 22px;
+            border-radius: 18px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #1769e0;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .card-title h2 {
+            color: #173568;
+            font-size: 22px;
+        }
+
+        /* BOOKING SUMMARY */
+
+        .summary {
+            background: #f7faff;
+            border: 1px solid #e1eaf5;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 18px;
+            border-bottom: 1px solid #e1e7ef;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .summary-value {
+            color: #17233c;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .stock {
+            color: #2e7d32;
+        }
+
+        /* NOTE */
+
+        .note {
+            margin-top: 18px;
+            background: #edf5ff;
+            border-left: 5px solid #1769e0;
+            padding: 14px 16px;
+            border-radius: 8px;
+            color: #174889;
+            font-size: 14px;
+        }
+
+        /* FORM */
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .field {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #26344d;
+        }
+
+        textarea,
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d4dce8;
+            border-radius: 9px;
+            font-size: 15px;
+            background: white;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #2166e5;
+            box-shadow: 0 0 0 3px rgba(33,102,229,0.10);
+        }
+
+        /* CONFIRM BUTTON */
+
+        .confirm-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: linear-gradient(90deg, #1461e8, #246bf1);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(20,97,232,0.25);
+        }
+
+        /* SECURITY */
+
+        .secure-box {
+            margin-top: 20px;
+            padding: 16px;
+            background: #edf8f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .secure-icon {
+            font-size: 25px;
+        }
+
+        .secure-box strong {
+            color: #216e35;
+        }
+
+        .secure-box p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        /* BUTTONS */
+
+        .navigation {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin: 5px;
+            padding: 11px 20px;
+            background: #64748b;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #475569;
+        }
+
+        .dashboard-btn {
+            background: #1769e0;
+        }
+
+        .dashboard-btn:hover {
+            background: #0d47a1;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 650px) {
+
+            .header {
+                padding: 18px;
+            }
+
+            .dashboard-link {
+                font-size: 13px;
+            }
+
+            .page-title h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .summary-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .summary-value {
+                text-align: left;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+            🔥 LPG Management
+        </div>
+
+        <a
+            href="/user-dashboard"
+            class="dashboard-link"
+        >
+            🏠 Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-title">
+
+        <div class="cylinder">
+            🛢️
+        </div>
+
+        <h1>Confirm LPG Booking</h1>
+
+        <p>
+            Review your booking details before placing your order
+        </p>
+
+    </div>
+
+
+    <!-- BOOKING SUMMARY -->
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <div class="icon">
+                📋
+            </div>
+
+            <div>
+                <h2>Booking Summary</h2>
+            </div>
+
+        </div>
+
+
+        <div class="summary">
+
+            <div class="summary-row">
+
+                <span class="summary-label">
+                    ⛽ Gas Brand
+                </span>
+
+                <span class="summary-value">
+                    {{ brand }}
+                </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span class="summary-label">
+                    🏢 Selected Agency
+                </span>
+
+                <span class="summary-value">
+                    {{ agency }}
+                </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span class="summary-label">
+                    📦 Available Stock
+                </span>
+
+                <span class="summary-value stock">
+                    {{ stock }} cylinders
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="note">
+
+            ℹ️ <strong>Important:</strong>
+            Please check your delivery details carefully
+            before placing the booking.
+
+        </div>
+
+    </div>
+
+
+    <!-- DELIVERY DETAILS -->
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <div class="icon">
+                🚚
+            </div>
+
+            <div>
+                <h2>Delivery & Payment Details</h2>
+            </div>
+
+        </div>
+
+
+        <form
+            action="/place-booking"
+            method="POST"
+        >
+
+
+            <!-- HIDDEN VALUES -->
+
+            <input
+                type="hidden"
+                name="brand"
+                value="{{ brand }}"
+            >
+
+            <input
+                type="hidden"
+                name="agency"
+                value="{{ agency }}"
+            >
+
+
+            <!-- ADDRESS -->
+
+            <label for="address">
+                📍 Delivery Address
+            </label>
+
+            <textarea
+                id="address"
+                name="address"
+                placeholder="Enter your complete delivery address"
+                required
+            ></textarea>
+
+
+            <!-- DATE + TIME -->
+
+            <div class="form-row">
+
+                <div class="field">
+
+                    <label for="date">
+                        📅 Delivery Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="time">
+                        🕐 Preferred Delivery Time
+                    </label>
+
+                    <input
+                        type="time"
+                        id="time"
+                        name="time"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT -->
+
+            <label for="payment">
+                💳 Payment Method
+            </label>
+
+            <select
+                id="payment"
+                name="payment"
+                required
+            >
+
+                <option value="">
+                    -- Select Payment Method --
+                </option>
+
+                <option value="Cash on Delivery">
+                    💵 Cash on Delivery
+                </option>
+
+                <option value="Online Payment">
+                    💳 Online Payment
+                </option>
+
+            </select>
+
+
+            <!-- CONFIRM -->
+
+            <button
+                type="submit"
+                class="confirm-btn"
+            >
+                ✅ Confirm & Place Booking
+            </button>
+
+
+        </form>
+
+
+        <!-- SECURITY -->
+
+        <div class="secure-box">
+
+            <div class="secure-icon">
+                🔒
+            </div>
+
+            <div>
+
+                <strong>
+                    Safe & Secure Booking
+                </strong>
+
+                <p>
+                    Your booking details are securely processed.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="navigation">
+
+        <a
+            href="/nearby-agencies"
+            class="back-btn"
+        >
+            ← Back to Agencies
+        </a>
+
+
+        <a
+            href="/user-dashboard"
+            class="back-btn dashboard-btn"
+        >
+            🏠 Dashboard
+        </a>
+
+    </div>
+
+
+</div>
+
+</body>
+</html>

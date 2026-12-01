@@ -1,0 +1,1185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | LPG NEXUS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #070b16;
+            --panel: #101a2d;
+            --panel2: #14223a;
+            --blue: #3987ff;
+            --cyan: #21cde0;
+            --text: #f2f6ff;
+            --muted: #8fa1bd;
+            --border: rgba(255,255,255,.09);
+            --green: #29d69a;
+            --orange: #ffad52;
+            --red: #ff6575;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(39,113,255,.14), transparent 35%),
+                radial-gradient(ellipse at 95% 90%, rgba(0,200,220,.08), transparent 35%),
+                var(--bg);
+            color: var(--text);
+        }
+
+        a { text-decoration: none; }
+
+        button, input { font-family: inherit; }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 245px;
+            height: 100vh;
+            padding: 25px 17px;
+            background: rgba(11,19,35,.98);
+            border-right: 1px solid var(--border);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: transform .3s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 10px 30px;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .brand-icon {
+            width: 41px;
+            height: 41px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            box-shadow: 0 7px 25px rgba(45,139,255,.3);
+            font-size: 20px;
+        }
+
+        .nav-label {
+            padding: 12px 12px 9px;
+            color: #60718e;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 13px;
+            margin: 3px 0;
+            border-radius: 10px;
+            color: #9aabc5;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: linear-gradient(100deg, rgba(47,124,255,.22), rgba(27,190,220,.08));
+            border: 1px solid rgba(65,143,255,.17);
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .admin-mini {
+            padding: 12px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .admin-avatar {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #2876f5, #15bfd0);
+            font-weight: 800;
+        }
+
+        .admin-mini strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .admin-mini small {
+            color: var(--green);
+            font-size: 9px;
+        }
+
+        .logout {
+            display: block;
+            padding: 12px;
+            border-radius: 10px;
+            color: #ff8994;
+            background: rgba(255,85,105,.08);
+            border: 1px solid rgba(255,85,105,.13);
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 28px 32px 50px;
+            max-width: 1800px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 25px;
+            letter-spacing: -.8px;
+        }
+
+        .topbar p {
+            margin: 7px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .system-pill {
+            padding: 10px 13px;
+            border-radius: 30px;
+            background: rgba(41,214,154,.08);
+            border: 1px solid rgba(41,214,154,.18);
+            color: #6ce5b5;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .system-pill.offline {
+            color: #ff929d;
+            background: rgba(255,101,117,.09);
+            border-color: rgba(255,101,117,.2);
+        }
+
+        .menu-btn {
+            display: none;
+            width: 39px;
+            height: 39px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--panel);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .welcome {
+            position: relative;
+            overflow: hidden;
+            padding: 27px 30px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(72,145,255,.2);
+            border-radius: 17px;
+            background:
+                radial-gradient(circle at 90% 0%, rgba(38,159,255,.24), transparent 35%),
+                linear-gradient(110deg, #142b50, #101d34 70%);
+        }
+
+        .welcome::after {
+            content: "✦";
+            position: absolute;
+            right: 45px;
+            top: 5px;
+            font-size: 100px;
+            color: rgba(255,255,255,.055);
+        }
+
+        .welcome h2 {
+            margin: 0 0 9px;
+            font-size: 23px;
+        }
+
+        .welcome p {
+            margin: 0;
+            max-width: 650px;
+            color: #a8bbd8;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 7px 11px;
+            border-radius: 7px;
+            color: #8de4ff;
+            background: rgba(33,205,224,.09);
+            border: 1px solid rgba(33,205,224,.17);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 28px 0 14px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .section-heading p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0,1fr));
+            gap: 13px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            padding: 19px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(20,33,56,.95), rgba(13,23,40,.95));
+            transition: .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(64,145,255,.35);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .card-icon {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: rgba(57,135,255,.13);
+            font-size: 17px;
+        }
+
+        .card-label {
+            color: #a0b0c9;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .number {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+            overflow-wrap: anywhere;
+        }
+
+        .card-note {
+            margin-top: 7px;
+            color: #71839f;
+            font-size: 9px;
+        }
+
+        .blue { color: #64aaff; }
+        .green { color: var(--green); }
+        .orange { color: var(--orange); }
+        .red { color: var(--red); }
+
+        .connection-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 24px;
+            border-radius: 15px;
+            border: 1px solid rgba(57,135,255,.22);
+            background:
+                radial-gradient(circle at 100% 0%, rgba(36,145,255,.2), transparent 45%),
+                #101e35;
+        }
+
+        .connection-banner h2 {
+            margin: 0 0 8px;
+            font-size: 17px;
+        }
+
+        .connection-banner p {
+            margin: 0;
+            max-width: 570px;
+            color: #9fb0ca;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .connection-btn {
+            display: inline-block;
+            flex-shrink: 0;
+            padding: 13px 18px;
+            border-radius: 10px;
+            color: white;
+            background: linear-gradient(100deg, #2876f5, #16bcd5);
+            box-shadow: 0 8px 23px rgba(37,126,255,.2);
+            font-size: 11px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .connection-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(37,126,255,.3);
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 13px;
+        }
+
+        .quick-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--panel);
+            color: white;
+            transition: .2s;
+        }
+
+        .quick-card:hover {
+            border-color: rgba(57,135,255,.4);
+            background: #152440;
+            transform: translateY(-2px);
+        }
+
+        .quick-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 11px;
+            background: rgba(57,135,255,.12);
+            font-size: 18px;
+        }
+
+        .quick-card strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .quick-card small {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .section {
+            margin-top: 22px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: rgba(16,26,45,.92);
+            overflow: hidden;
+        }
+
+        .table-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .table-head h2 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .table-head p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .table-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-count {
+            padding: 7px 10px;
+            border-radius: 20px;
+            color: #80baff;
+            background: rgba(57,135,255,.1);
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .search-box {
+            width: 190px;
+            padding: 10px 12px;
+            outline: none;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #0b1527;
+            color: white;
+            font-size: 10px;
+        }
+
+        .search-box:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(57,135,255,.1);
+        }
+
+        .search-box::placeholder { color: #71839f; }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 12px 11px;
+            color: #8295b3;
+            background: rgba(255,255,255,.025);
+            font-size: 9px;
+            font-weight: 800;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 13px 11px;
+            color: #c6d3e8;
+            border-bottom: 1px solid rgba(255,255,255,.055);
+            font-size: 10px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover { background: rgba(255,255,255,.025); }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-review {
+            color: #ffd17e;
+            background: rgba(255,173,82,.12);
+        }
+
+        .badge-approved {
+            color: #70e5b5;
+            background: rgba(41,214,154,.11);
+        }
+
+        .badge-rejected {
+            color: #ff929d;
+            background: rgba(255,101,117,.11);
+        }
+
+        .badge-completed {
+            color: #72e8bd;
+            background: rgba(41,214,154,.11);
+        }
+
+        .badge-neutral {
+            color: #b0bdd0;
+            background: rgba(150,160,180,.12);
+        }
+
+        .action-btn {
+            display: inline-block;
+            margin: 2px;
+            padding: 7px 10px;
+            border-radius: 7px;
+            color: white;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .btn-blue { background: #246bc4; }
+
+        .empty {
+            padding: 25px 10px;
+            color: #8192ad;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .stock { font-weight: 700; }
+        .stock-available { color: var(--green); }
+        .stock-empty { color: var(--red); }
+
+        .footer {
+            padding: 25px 0 0;
+            color: #62738e;
+            text-align: center;
+            font-size: 9px;
+        }
+
+        .overlay { display: none; }
+
+        @media (max-width: 1250px) {
+            .cards { grid-template-columns: repeat(3,1fr); }
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 245px;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open { transform: translateX(0); }
+
+            .brand {
+                justify-content: flex-start;
+                padding: 0 10px 30px;
+            }
+
+            .brand-name,
+            .nav-label,
+            .nav-text,
+            .admin-mini div:last-child,
+            .logout-text {
+                display: block;
+            }
+
+            .nav-link {
+                justify-content: flex-start;
+                padding: 12px 13px;
+            }
+
+            .nav-icon { font-size: 16px; }
+
+            .main {
+                margin-left: 0;
+                padding: 22px 18px;
+            }
+
+            .admin-mini { justify-content: flex-start; }
+
+            .quick-grid { grid-template-columns: 1fr 1fr; }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,.55);
+                z-index: 90;
+            }
+
+            .overlay.show { display: block; }
+        }
+
+        @media (max-width: 580px) {
+            .main { padding: 18px 12px 35px; }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar-left { width: 100%; }
+
+            .topbar h1 { font-size: 21px; }
+
+            .top-actions { width: 100%; }
+
+            .cards { grid-template-columns: 1fr 1fr; }
+
+            .card { padding: 15px; }
+
+            .number { font-size: 23px; }
+
+            .connection-banner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .quick-grid { grid-template-columns: 1fr; }
+
+            .welcome { padding: 22px 19px; }
+
+            .section { padding: 14px; }
+
+            .table-head {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .table-tools { width: 100%; }
+
+            .search-box { width: 100%; }
+
+            .table-count { flex-shrink: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <span class="brand-name">LPG NEXUS</span>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <a href="#overview" class="nav-link active">
+            <span class="nav-icon">⌂</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a href="#users" class="nav-link">
+            <span class="nav-icon">👥</span>
+            <span class="nav-text">Users</span>
+        </a>
+
+        <a href="#bookings" class="nav-link">
+            <span class="nav-icon">📦</span>
+            <span class="nav-text">Bookings</span>
+        </a>
+
+        <a href="/admin-connections" class="nav-link">
+            <span class="nav-icon">🔌</span>
+            <span class="nav-text">New Connections</span>
+        </a>
+
+        <a href="#agencies" class="nav-link">
+            <span class="nav-icon">🏢</span>
+            <span class="nav-text">Agencies</span>
+        </a>
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <a href="/agency-dashboard" class="nav-link">
+            <span class="nav-icon">◈</span>
+            <span class="nav-text">Agency Dashboard</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="admin-mini">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>● System Admin</small>
+                </div>
+            </div>
+
+            <a href="/logout" class="logout">
+                <span>↪</span>
+                <span class="logout-text">Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="overview">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
+
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Welcome to your LPG NEXUS control center.</p>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                {% if system_status == "Online" %}
+                    <div class="system-pill">● SYSTEM ONLINE</div>
+                {% else %}
+                    <div class="system-pill offline">● SYSTEM OFFLINE</div>
+                {% endif %}
+            </div>
+
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <h2>Welcome, Admin 👋</h2>
+
+            <p>
+                Manage customers, LPG bookings, distributor agencies and new connection
+                applications from one centralized control panel.
+            </p>
+
+            <span class="welcome-tag">
+                LPG NEXUS · ADMIN CONTROL CENTER
+            </span>
+        </section>
+
+        <!-- STATISTICS -->
+        <div class="section-heading">
+            <div>
+                <h2>System Overview</h2>
+                <p>Database records available in your dashboard.</p>
+            </div>
+        </div>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">Total Users</span>
+                    <span class="card-icon">👥</span>
+                </div>
+                <div class="number blue">{{ users|length }}</div>
+                <div class="card-note">Registered accounts</div>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">Total Bookings</span>
+                    <span class="card-icon">📦</span>
+                </div>
+                <div class="number blue">{{ bookings|length }}</div>
+                <div class="card-note">Booking records</div>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">Total Agencies</span>
+                    <span class="card-icon">🏢</span>
+                </div>
+                <div class="number green">{{ agencies|length }}</div>
+                <div class="card-note">Available agencies</div>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">Connection Applications</span>
+                    <span class="card-icon">🔌</span>
+                </div>
+                <div class="number orange">{{ connection_count }}</div>
+                <div class="card-note">Total applications</div>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">Database Status</span>
+                    <span class="card-icon">🗄️</span>
+                </div>
+
+                {% if database_status == "Connected" %}
+                    <div class="number green" style="font-size:21px;">CONNECTED</div>
+                    <div class="card-note">Database connection active</div>
+                {% else %}
+                    <div class="number red" style="font-size:21px;">OFFLINE</div>
+                    <div class="card-note">Database connection issue</div>
+                {% endif %}
+            </div>
+
+        </section>
+
+        <!-- CONNECTION MANAGEMENT -->
+        <div class="section-heading">
+            <div>
+                <h2>Connection Management</h2>
+                <p>Centralized control for new LPG connection applications.</p>
+            </div>
+        </div>
+
+        <section class="connection-banner">
+            <div>
+                <h2>🔥 New LPG Connection Applications</h2>
+                <p>
+                    View and manage LPG connection applications, uploaded documents
+                    and application records from the administrator control center.
+                </p>
+            </div>
+
+            <a href="/admin-connections" class="connection-btn">
+                MANAGE CONNECTIONS →
+            </a>
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <div class="section-heading">
+            <div>
+                <h2>Quick Actions</h2>
+                <p>Quick access to important management sections.</p>
+            </div>
+        </div>
+
+        <section class="quick-grid">
+
+            <a href="/admin-connections" class="quick-card">
+                <span class="quick-icon">🔌</span>
+                <span>
+                    <strong>New Connections</strong>
+                    <small>Manage connection applications</small>
+                </span>
+            </a>
+
+            <a href="/agency-dashboard" class="quick-card">
+                <span class="quick-icon">🏢</span>
+                <span>
+                    <strong>Agency Dashboard</strong>
+                    <small>Open agency management panel</small>
+                </span>
+            </a>
+
+            <a href="#users" class="quick-card">
+                <span class="quick-icon">👥</span>
+                <span>
+                    <strong>Registered Users</strong>
+                    <small>View customer records</small>
+                </span>
+            </a>
+
+        </section>
+
+        <!-- USERS -->
+        <section class="section" id="users">
+
+            <div class="table-head">
+                <div>
+                    <h2>👥 Registered Users</h2>
+                    <p>Customer and account records.</p>
+                </div>
+
+                <div class="table-tools">
+                    <input
+                        type="search"
+                        class="search-box"
+                        placeholder="Search users..."
+                        oninput="filterTable('usersTable', this.value)"
+                    >
+
+                    <span class="table-count">{{ users|length }} RECORDS</span>
+                </div>
+            </div>
+
+            {% if users %}
+            <div class="table-wrap">
+                <table id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                            <th>Username</th>
+                            <th>Address</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user[0] }}</td>
+                            <td><strong>{{ user[1] }}</strong></td>
+                            <td>{{ user[2] }}</td>
+                            <td>{{ user[3] }}</td>
+                            <td>{{ user[4] }}</td>
+                            <td>{{ user[5] }}</td>
+                            <td>
+                                <span class="badge badge-review">{{ user[6] }}</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="empty">No users found.</div>
+            {% endif %}
+
+        </section>
+
+        <!-- BOOKINGS -->
+        <section class="section" id="bookings">
+
+            <div class="table-head">
+                <div>
+                    <h2>📦 All LPG Bookings</h2>
+                    <p>Monitor customer cylinder bookings and delivery status.</p>
+                </div>
+
+                <div class="table-tools">
+                    <input
+                        type="search"
+                        class="search-box"
+                        placeholder="Search bookings..."
+                        oninput="filterTable('bookingsTable', this.value)"
+                    >
+
+                    <span class="table-count">{{ bookings|length }} RECORDS</span>
+                </div>
+            </div>
+
+            {% if bookings %}
+            <div class="table-wrap">
+                <table id="bookingsTable">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Username</th>
+                            <th>Brand</th>
+                            <th>Agency</th>
+                            <th>Address</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Track</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td><strong>{{ booking.id }}</strong></td>
+                            <td>{{ booking.username }}</td>
+                            <td>{{ booking.brand }}</td>
+                            <td>{{ booking.agency }}</td>
+                            <td>{{ booking.address }}</td>
+                            <td>{{ booking.date }}</td>
+                            <td>{{ booking.time }}</td>
+                            <td>{{ booking.payment }}</td>
+                            <td>
+                                {% set status_value = booking.status|string|lower %}
+
+                                {% if 'complete' in status_value or 'deliver' in status_value %}
+                                    <span class="badge badge-completed">{{ booking.status }}</span>
+                                {% elif 'reject' in status_value or 'cancel' in status_value %}
+                                    <span class="badge badge-rejected">{{ booking.status }}</span>
+                                {% elif 'approv' in status_value or 'confirm' in status_value %}
+                                    <span class="badge badge-approved">{{ booking.status }}</span>
+                                {% elif 'pending' in status_value %}
+                                    <span class="badge badge-review">{{ booking.status }}</span>
+                                {% else %}
+                                    <span class="badge badge-neutral">{{ booking.status }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="/track-delivery/{{ booking.id }}" class="action-btn btn-blue">
+                                    🚚 Track
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="empty">No bookings available.</div>
+            {% endif %}
+
+        </section>
+
+        <!-- AGENCIES -->
+        <section class="section" id="agencies">
+
+            <div class="table-head">
+                <div>
+                    <h2>🏢 LPG Agencies</h2>
+                    <p>Agency stock and distributor information.</p>
+                </div>
+
+                <div class="table-tools">
+                    <input
+                        type="search"
+                        class="search-box"
+                        placeholder="Search agencies..."
+                        oninput="filterTable('agenciesTable', this.value)"
+                    >
+
+                    <span class="table-count">{{ agencies|length }} RECORDS</span>
+                </div>
+            </div>
+
+            {% if agencies %}
+            <div class="table-wrap">
+                <table id="agenciesTable">
+                    <thead>
+                        <tr>
+                            <th>Agency</th>
+                            <th>Stock</th>
+                            <th>Distance</th>
+                            <th>Address</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for agency in agencies %}
+                        <tr>
+                            <td><strong>{{ agency.name }}</strong></td>
+
+                            <td>
+                                {% if agency.stock > 0 %}
+                                    <span class="stock stock-available">
+                                        {{ agency.stock }} Available
+                                    </span>
+                                {% else %}
+                                    <span class="stock stock-empty">Out of Stock</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ agency.distance }}</td>
+                            <td>{{ agency.address }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="empty">No agencies available.</div>
+            {% endif %}
+
+        </section>
+
+        <footer class="footer">
+            LPG NEXUS · Administrator Control Center
+            <br><br>
+            Centralized LPG Management System
+        </footer>
+
+    </main>
+
+    <script>
+        // Mobile sidebar
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("open");
+            document.getElementById("sidebarOverlay").classList.toggle("show");
+        }
+
+        function closeSidebar() {
+            document.getElementById("sidebar").classList.remove("open");
+            document.getElementById("sidebarOverlay").classList.remove("show");
+        }
+
+        // Close mobile menu after navigation
+        document.querySelectorAll(".nav-link").forEach(function(link) {
+            link.addEventListener("click", function() {
+                closeSidebar();
+
+                document.querySelectorAll(".nav-link").forEach(function(item) {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+            });
+        });
+
+        // Search and filter table rows
+        function filterTable(tableId, searchValue) {
+            const table = document.getElementById(tableId);
+
+            if (!table) return;
+
+            const rows = table.querySelectorAll("tbody tr");
+            const query = searchValue.toLowerCase().trim();
+
+            rows.forEach(function(row) {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? "" : "none";
+            });
+        }
+    </script>
+
+</body>
+</html>

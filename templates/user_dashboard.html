@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard - LPG Management</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            background: #1565c0;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            font-size: 15px;
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        /* ================= WELCOME ================= */
+
+        .welcome-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 28px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+        }
+
+        .welcome-card h2 {
+            margin: 0 0 8px;
+            color: #1565c0;
+            font-size: 23px;
+        }
+
+        .welcome-card p {
+            margin: 0;
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ================= SECTION TITLE ================= */
+
+        .section-title {
+            color: #1565c0;
+            font-size: 21px;
+            margin: 30px 0 15px;
+            padding-bottom: 9px;
+            border-bottom: 2px solid #e3eaf3;
+        }
+
+        /* ================= SERVICES ================= */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            min-height: 160px;
+            padding: 22px 15px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            transition: 0.2s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.13);
+        }
+
+        .service-card a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .service-icon {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .service-card h3 {
+            margin: 6px 0 8px;
+            color: #1565c0;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            margin: 0;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* ================= LPG CONNECTIONS ================= */
+
+        .connection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .connection-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #1565c0;
+        }
+
+        .connection-card.connected {
+            border-left-color: #2e7d32;
+        }
+
+        .connection-card.available {
+            border-left-color: #f9a825;
+        }
+
+        .connection-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+
+        .connection-row {
+            margin: 9px 0;
+            font-size: 14px;
+        }
+
+        .connection-label {
+            color: #777;
+            display: block;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .connection-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* ================= STATUS ================= */
+
+        .connected-status {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .available-status {
+            display: inline-block;
+            background: #fff8e1;
+            color: #f57f17;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .connection-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 9px 14px;
+            background: #1565c0;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .connection-btn:hover {
+            background: #0d47a1;
+        }
+
+        /* ================= LATEST BOOKING ================= */
+
+        .latest-booking {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+        }
+
+        .booking-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .info-label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            color: #222;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* ================= BOOKING STATUS ================= */
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e3f2fd;
+            color: #1565c0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .primary-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 18px;
+            background: #1565c0;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .primary-btn:hover {
+            background: #0d47a1;
+        }
+
+        /* ================= QUICK INFORMATION ================= */
+
+        .quick-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .quick-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .quick-box span {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .quick-box strong {
+            color: #1565c0;
+            font-size: 16px;
+        }
+
+        /* ================= ACCOUNT ================= */
+
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .account-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .account-card a {
+            color: #1565c0;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .account-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= LOGOUT ================= */
+
+        .logout {
+            display: block;
+            width: 180px;
+            margin: 35px auto 20px;
+            padding: 12px;
+            text-align: center;
+            background: #d32f2f;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background: #b71c1c;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            padding: 5px 0 30px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 950px) {
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .connection-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .account-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .container {
+                margin-top: 20px;
+                padding: 0 12px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .connection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-info {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
+<div class="header">
+
+    <h1>
+        🔥 LPG Cylinder Management System
+    </h1>
+
+    <p>
+        User Dashboard
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+<!-- =====================================================
+     WELCOME
+====================================================== -->
+
+<div class="welcome-card">
+
+    <h2>
+        Welcome,
+        {{ user_data.get("name", "User") }}
+        👋
+    </h2>
+
+    <p>
+        Manage your LPG connections, cylinder bookings,
+        delivery and account from one place.
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     MY LPG CONNECTIONS
+====================================================== -->
+
+<h2 class="section-title">
+    🔥 My LPG Connections
+</h2>
+
+
+<div class="connection-grid">
+
+
+    {% if connections %}
+
+        {% for connection in connections %}
+
+        <div class="connection-card connected">
+
+            <div class="connection-brand">
+
+                🔥
+                {{ connection.brand }}
+
+            </div>
+
+
+            <div class="connection-row">
+
+                <span class="connection-label">
+                    Connection Type
+                </span>
+
+                <span class="connection-value">
+
+                    {{ connection.connection_type
+                       or connection.type
+                       or "Not Available" }}
+
+                </span>
+
+            </div>
+
+
+            <div class="connection-row">
+
+                <span class="connection-label">
+                    Connection Status
+                </span>
+
+                <span class="connected-status">
+
+                    🟢
+                    {{ connection.status or "Connected" }}
+
+                </span>
+
+            </div>
+
+
+            {% if connection.connection_number %}
+
+            <div class="connection-row">
+
+                <span class="connection-label">
+                    Connection Number
+                </span>
+
+                <span class="connection-value">
+
+                    {{ connection.connection_number }}
+
+                </span>
+
+            </div>
+
+            {% endif %}
+
+
+            <a
+                href="/booking?brand={{ connection.brand }}"
+                class="connection-btn"
+            >
+
+                🛢️ Book Cylinder
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+
+        <!-- NO CONNECTION -->
+
+        <div class="connection-card available">
+
+            <div class="connection-brand">
+                🔥 LPG Connection
+            </div>
+
+            <div class="connection-row">
+
+                <span class="connection-label">
+                    Status
+                </span>
+
+                <span class="available-status">
+                    No Active Connection
+                </span>
+
+            </div>
+
+            <a
+                href="/new-connection"
+                class="connection-btn"
+            >
+
+                ➕ Apply for Connection
+
+            </a>
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+<!-- =====================================================
+     AVAILABLE SERVICES
+====================================================== -->
+
+<h2 class="section-title">
+    Available Services
+</h2>
+
+
+<div class="service-grid">
+
+
+    <!-- BOOK CYLINDER -->
+
+    <div class="service-card">
+
+        <a href="/booking">
+
+            <div class="service-icon">
+                🛢️
+            </div>
+
+            <h3>
+                Book Cylinder
+            </h3>
+
+            <p>
+                Book your LPG cylinder online.
+            </p>
+
+        </a>
+
+    </div>
+
+
+    <!-- NEW CONNECTION -->
+
+    <div class="service-card">
+
+        <a href="/new-connection">
+
+            <div class="service-icon">
+                🔥
+            </div>
+
+            <h3>
+                New LPG Connection
+            </h3>
+
+            <p>
+                Apply for another available LPG brand.
+            </p>
+
+        </a>
+
+    </div>
+
+
+    <!-- CONNECTION STATUS -->
+
+    <div class="service-card">
+
+        <a href="/connection-status">
+
+            <div class="service-icon">
+                📋
+            </div>
+
+            <h3>
+                Connection Status
+            </h3>
+
+            <p>
+                Check your connection application.
+            </p>
+
+        </a>
+
+    </div>
+
+
+    <!-- BOOKING HISTORY -->
+
+    <div class="service-card">
+
+        <a href="/booking-history">
+
+            <div class="service-icon">
+                📋
+            </div>
+
+            <h3>
+                Booking History
+            </h3>
+
+            <p>
+                View your previous bookings.
+            </p>
+
+        </a>
+
+    </div>
+
+
+    <!-- TRACK DELIVERY -->
+
+    {% if latest_booking %}
+
+    <div class="service-card">
+
+        <a
+           href="{{ url_for('track_delivery', booking_id=latest_booking.id) }}"
+        >
+
+            <div class="service-icon">
+                🚚
+            </div>
+
+            <h3>
+                Track Delivery
+            </h3>
+
+            <p>
+                Track your latest cylinder delivery.
+            </p>
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- NEARBY AGENCIES -->
+
+    <div class="service-card">
+
+        <a href="/nearby-agencies">
+
+            <div class="service-icon">
+                🏢
+            </div>
+
+            <h3>
+                Nearby Agencies
+            </h3>
+
+            <p>
+                Find LPG agencies near you.
+            </p>
+
+        </a>
+
+    </div>
+
+
+    <!-- MY PROFILE -->
+
+    <div class="service-card">
+
+        <a href="/my-profile">
+
+            <div class="service-icon">
+                👤
+            </div>
+
+            <h3>
+                My Profile
+            </h3>
+
+            <p>
+                View and manage your profile.
+            </p>
+
+        </a>
+
+    </div>
+
+
+    <!-- CHANGE PASSWORD -->
+
+    <div class="service-card">
+
+        <a href="/change-password">
+
+            <div class="service-icon">
+                🔐
+            </div>
+
+            <h3>
+                Change Password
+            </h3>
+
+            <p>
+                Change your account password securely.
+            </p>
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     LATEST BOOKING
+====================================================== -->
+
+<h2 class="section-title">
+    📦 Latest Booking
+</h2>
+
+
+{% if latest_booking %}
+
+
+<div class="latest-booking">
+
+    <div class="booking-info">
+
+
+        <div class="info-box">
+
+            <span class="info-label">
+                Booking ID
+            </span>
+
+            <span class="info-value">
+                {{ latest_booking.id }}
+            </span>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <span class="info-label">
+                Gas Brand
+            </span>
+
+            <span class="info-value">
+                {{ latest_booking.brand }}
+            </span>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <span class="info-label">
+                Agency
+            </span>
+
+            <span class="info-value">
+                {{ latest_booking.agency }}
+            </span>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <span class="info-label">
+                Delivery Date
+            </span>
+
+            <span class="info-value">
+                {{ latest_booking.date }}
+            </span>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <span class="info-label">
+                Delivery Time
+            </span>
+
+            <span class="info-value">
+                {{ latest_booking.time }}
+            </span>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <span class="info-label">
+                Status
+            </span>
+
+            <span class="status">
+
+                {{ latest_booking.status }}
+
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+    <a
+       href="{{ url_for('track_delivery', booking_id=latest_booking.id) }}"
+       class="primary-btn"
+    >
+
+        🚚 Track Latest Booking
+
+    </a>
+
+
+</div>
+
+
+{% else %}
+
+
+<div class="latest-booking">
+
+    <div class="empty">
+
+        <h3>
+            No Booking Found
+        </h3>
+
+        <p>
+            You have not booked an LPG cylinder yet.
+        </p>
+
+        <a
+            href="/booking"
+            class="primary-btn"
+        >
+
+            🛢️ Book Your First Cylinder
+
+        </a>
+
+    </div>
+
+</div>
+
+
+{% endif %}
+
+
+<!-- =====================================================
+     QUICK INFORMATION
+====================================================== -->
+
+<h2 class="section-title">
+    ℹ️ Quick Information
+</h2>
+
+
+<div class="quick-card">
+
+
+    <div class="quick-grid">
+
+
+        <div class="quick-box">
+
+            <span>
+                Connected LPG Brands
+            </span>
+
+            <strong>
+
+                {% if connections %}
+
+                    {{ connections|length }}
+
+                {% else %}
+
+                    0
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+        <div class="quick-box">
+
+            <span>
+                Last Booking
+            </span>
+
+            <strong>
+
+                {% if latest_booking %}
+
+                    {{ latest_booking.id }}
+
+                {% else %}
+
+                    No Booking
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+        <div class="quick-box">
+
+            <span>
+                Delivery Status
+            </span>
+
+            <strong>
+
+                {% if latest_booking %}
+
+                    {{ latest_booking.status }}
+
+                {% else %}
+
+                    No Active Delivery
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ACCOUNT MANAGEMENT
+====================================================== -->
+
+<h2 class="section-title">
+    🔐 Account Management
+</h2>
+
+
+<div class="account-grid">
+
+
+    <!-- PROFILE -->
+
+    <div class="account-card">
+
+        <div class="service-icon">
+            👤
+        </div>
+
+        <a href="/my-profile">
+            My Profile
+        </a>
+
+    </div>
+
+
+    <!-- CHANGE PASSWORD -->
+
+    <div class="account-card">
+
+        <div class="service-icon">
+            🔐
+        </div>
+
+        <a href="/change-password">
+            Change Password
+        </a>
+
+    </div>
+
+
+    <!-- FORGOT PASSWORD -->
+
+    <div class="account-card">
+
+        <div class="service-icon">
+            🔑
+        </div>
+
+        <a href="/forgot-password">
+            Forgot Password
+        </a>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     LOGOUT
+====================================================== -->
+
+<a
+    href="/logout"
+    class="logout"
+>
+
+    🚪 Logout
+
+</a>
+
+
+<div class="footer">
+
+    LPG Management System
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>
